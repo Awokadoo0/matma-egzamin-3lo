@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matma 3 LO egzamin</title>
+<meta name="claude:search" content="Aplikacja do nauki matematyki przed egzaminem z klasy 3 liceum (poziom podstawowy). 16 obrazkowych przepisów (schematów rozwiązywania), tryb rozpoznawania typu zadania, 10-minutowe porcje dzienne z serią dni, ściągi z teorią, zadania testowe ABCD z podpowiedziami krok po kroku, losowy trening z liczbami oraz fiszki z pytaniami na egzamin ustny. Działy: funkcja wykładnicza i logarytmiczna, geometria analityczna, ciągi, graniastosłupy i ostrosłupy. Wygląda jak zeszyt w kratkę z kolorowymi kartami działów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#1b2133,#eef1fb);--mute:light-dark(#5a6278,#a7afc6);
+--grid:light-dark(#e6ecf7,#1a2240);--card:light-dark(#ffffff,#161d36);--line:light-dark(#d5dcec,#2a3458);
+--blue:#2747d8;--red:#e0402a;--ok:light-dark(#0b7a43,#4fd08c);--okbg:light-dark(#e3f6ec,#123526);--bad:light-dark(#c62d1a,#ff8a78);--badbg:light-dark(#fde9e5,#3a1712);
+--c:var(--blue)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:10px max(16px,4vw)}
+.top .brand{font-weight:700;text-decoration:none;font-size:18px;margin-right:auto}
+.top nav{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+.top nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:14px;white-space:nowrap}
+.top nav a.on,.top nav a:hover{background:#ffffff26}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,4vw) 80px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:8px 0 10px;font-weight:700}
+h2{font-size:24px;line-height:1.15;margin:28px 0 10px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:6px 0 10px;max-width:70ch}
+.lead{color:var(--mute);font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px;margin-top:18px}
+.tc{display:flex;flex-direction:column;text-decoration:none;border-radius:16px;overflow:hidden;background:var(--card);border:2px solid var(--c)}
+.tc .pic{background:var(--c);color:#fff;aspect-ratio:16/9;display:grid;place-items:center}
+.tc .pic svg{width:100%;height:100%}
+.tc .tx{padding:12px 14px 14px}
+.tc b{font-size:18px;display:block;line-height:1.2}
+.tc small{color:var(--mute);font-size:14px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--c)}
+.band{background:var(--c);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.band h1{margin:0}
+.band p{color:#ffffffde;margin:6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.tabs button,.chip{border:2px solid var(--c);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-size:15px}
+.tabs button.on,.chip.on{background:var(--c);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{padding:7px 13px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.box h3{margin-top:0;color:var(--c)}
+.box ul{padding-left:20px;margin:6px 0}
+.box li{margin:3px 0}
+.tip{border-left:5px solid var(--red);background:light-dark(#fff4f1,#2a1712);padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+.fig{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.fig figure{margin:0;flex:1 1 200px;max-width:340px;text-align:center;font-size:14px;color:var(--mute)}
+.fig svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.qnav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.qnav button{width:38px;height:38px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:14px;padding:0}
+.qnav button.cur{border-color:var(--c);font-weight:700}
+.qnav button.ok{background:var(--okbg);border-color:var(--ok)}
+.qnav button.bad{background:var(--badbg);border-color:var(--bad)}
+.task{background:var(--card);border:2px solid var(--c);border-radius:18px;padding:18px 20px}
+.task .no{font-size:14px;color:var(--mute)}
+.task .q{font-size:18px;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:52px;font-size:17px}
+.opt:hover{border-color:var(--c)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);opacity:.75}
+.msg{margin:12px 0 0;font-weight:500}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:10px 16px;min-height:44px;background:var(--c);color:#fff;font-weight:500}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 46px;margin:6px 0;background:light-dark(#f3f6fd,#1b2445);border-radius:12px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.inrow{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:8px}
+.inrow label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.inrow input{font:inherit;font-size:18px;width:150px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.inrow input.ok{border-color:var(--ok);background:var(--okbg)}.inrow input.bad{border-color:var(--bad);background:var(--badbg)}
+.hint{font-size:14px;color:var(--mute)}
+.flash{background:var(--card);border:2px solid var(--c);border-radius:18px;padding:20px;min-height:220px}
+.flash .q{font-size:20px;font-weight:500;margin:4px 0 10px}
+.flash .ans{border-top:2px dashed var(--line);margin-top:14px;padding-top:12px}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;margin-top:14px}
+.olist button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.olist button .d{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--line)}
+.olist button .d.ok{background:var(--ok)}.olist button .d.bad{background:var(--bad)}
+.olist button.cur{border-color:var(--c);border-width:2px}
+.plan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:10px}
+.plan label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;cursor:pointer}
+.plan input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue)}
+.plan b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.score{font-size:52px;font-weight:700;line-height:1;color:var(--c)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.small{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.scroll{overflow-x:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;background:var(--red);color:#fff;border-radius:20px;padding:20px 22px;margin:18px 0 6px;text-decoration:none}
+.hero h2{margin:0 0 6px;font-size:clamp(24px,4vw,32px)}
+.hero p{margin:4px 0}
+.hero .ics{display:flex;gap:10px}.hero .ics svg{flex:1;border-radius:12px;width:100%;height:auto}
+.wbtn{display:inline-grid;place-items:center;background:#fff;color:var(--red);border-radius:12px;padding:10px 22px;min-height:44px;font-weight:700;margin-top:10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:10px}
+@media(max-width:420px){.rc .tx{padding:6px 9px 9px;font-size:13px}.rc .tx b{font-size:14px}}
+.rc{border:0;padding:0;background:var(--card);border-radius:16px;overflow:hidden;text-align:left;outline:2px solid var(--line);display:flex;flex-direction:column}
+.rc svg{display:block;width:100%;height:auto}
+.rc .tx{padding:8px 12px 12px;font-size:15px;line-height:1.3}.rc .tx b{display:block;font-size:16px}
+.rc.ok{outline:4px solid var(--ok)}.rc.bad{outline:4px solid var(--bad);opacity:.6}
+.rc:disabled{cursor:default}
+.recipe{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--c)}
+.recipe .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--c);color:#fff;align-items:center}
+.recipe .head svg{width:100%;height:auto;display:block}
+.recipe .head>div{padding:16px 18px}
+.recipe .head h2{margin:4px 0 0;font-size:clamp(24px,4vw,34px)}
+.recipe .bd{padding:16px 18px}
+.po{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}.po span{background:light-dark(#fff3c4,#3a3110);border-radius:999px;padding:4px 12px;font-size:14px}
+.ex{background:light-dark(#f3f6fd,#1b2445);border-radius:12px;padding:10px 14px;margin-top:10px}
+.big .steps li{font-size:17px}
+.prog{height:12px;border-radius:9px;background:#ffffff40;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;background:#ffd34d}
+.rhelp{margin:0 0 12px}
+.rbtn{display:inline-flex;align-items:center;gap:10px;border:2px dashed var(--c);background:transparent;border-radius:12px;padding:5px 14px 5px 5px;min-height:44px;font-size:15px;text-align:left}
+.rbtn svg{width:72px;height:45px;border-radius:8px;flex:none}
+.rmini{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;align-items:start;background:light-dark(#fff8dc,#2b2610);border-radius:14px;padding:12px;margin:0 0 14px}
+.rmini svg{width:100%;height:auto;border-radius:10px}
+.rmini .steps{margin-top:6px}
+.mini4{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%}.mini4 svg{width:100%;height:100%;display:block}
+@media(max-width:560px){.hero,.recipe .head,.rmini{grid-template-columns:1fr}.rmini svg{max-width:200px}}
+@media (prefers-reduced-motion:no-preference){.opt,.btn,.chip{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home">Matma · egzamin 3 LO</a>
+  <nav id="nav">
+    <a href="#dzis" data-r="dzis">Dziś</a>
+    <a href="#przepisy" data-r="przepisy">Przepisy</a>
+    <a href="#rozpoznaj" data-r="rozpoznaj">Rozpoznaj</a>
+    <a href="#log" data-r="log">Logarytmy</a>
+    <a href="#geo" data-r="geo">Geometria</a>
+    <a href="#ciagi" data-r="ciagi">Ciągi</a>
+    <a href="#bryly" data-r="bryly">Bryły</a>
+    <a href="#ustny" data-r="ustny">Ustny</a>
+    <a href="#mix" data-r="mix">Próbny test</a>
+  </nav>
+</header>
+<main id="app"><p>Ładowanie…</p></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R = String.raw;
+
+/* ============ RYSUNKI ============ */
+function plot(fns, b, extra=''){
+  const W=300,H=220,{x0,x1,y0,y1}=b;
+  const X=x=>(x-x0)/(x1-x0)*W, Y=y=>H-(y-y0)/(y1-y0)*H;
+  let g='';
+  for(let x=Math.ceil(x0);x<=x1;x++) g+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--grid)"/>`;
+  for(let y=Math.ceil(y0);y<=y1;y++) g+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--grid)"/>`;
+  g+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--mute)"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--mute)"/>`;
+  g+=`<text x="${W-10}" y="${Y(0)-5}" font-size="12" fill="var(--mute)">x</text><text x="${X(0)+5}" y="12" font-size="12" fill="var(--mute)">y</text>`;
+  for(const f of fns){
+    let d='',pen=false;
+    for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,y=f.f(x);
+      if(!isFinite(y)||y<y0-5||y>y1+5){pen=false;continue}
+      d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    g+=`<path d="${d}" fill="none" stroke="${f.c}" stroke-width="3"/>`;
+    if(f.l) g+=`<text x="${X(f.lx)}" y="${Y(f.ly)}" font-size="13" font-weight="700" fill="${f.c}">${f.l}</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img">${g}${extra}</svg>`;
+}
+function circles(d,r1,r2,cap){
+  const W=200,H=120,s=12,cx=60;
+  return `<figure><svg viewBox="0 0 ${W} ${H}"><circle cx="${cx}" cy="60" r="${r1*s}" fill="none" stroke="#2747d8" stroke-width="3"/><circle cx="${cx+d*s}" cy="60" r="${r2*s}" fill="none" stroke="#e0402a" stroke-width="3"/><circle cx="${cx}" cy="60" r="3" fill="#2747d8"/><circle cx="${cx+d*s}" cy="60" r="3" fill="#e0402a"/>${d?`<line x1="${cx}" y1="60" x2="${cx+d*s}" y2="60" stroke="var(--mute)" stroke-dasharray="4 3"/>`:''}</svg><figcaption>${cap}</figcaption></figure>`;
+}
+const svgPrism=`<svg viewBox="0 0 240 200"><g fill="none" stroke-width="2.5"><path d="M40 160 L150 160 L200 125 M40 160 L40 50 L150 50 L200 15 L200 125 M150 160 L150 50 M40 50 L90 15 L200 15" stroke="var(--ink)"/><path d="M40 160 L90 125 L200 125 M90 125 L90 15" stroke="var(--mute)" stroke-dasharray="5 4"/><path d="M40 160 L200 125" stroke="#2747d8" stroke-width="3"/><path d="M40 160 L200 15" stroke="#e0402a" stroke-width="3.5"/></g><text x="120" y="155" fill="#2747d8" font-size="13" font-weight="700">d podstawy</text><text x="210" y="75" fill="var(--ink)" font-size="13" font-weight="700">H</text><text x="95" y="80" fill="#e0402a" font-size="13" font-weight="700">D</text></svg>`;
+const svgPyr=`<svg viewBox="0 0 240 200"><g fill="none" stroke-width="2.5"><path d="M30 165 L150 165 L210 125 M30 165 L120 20 L150 165 M120 20 L210 125" stroke="var(--ink)"/><path d="M30 165 L90 125 L210 125 M90 125 L120 20" stroke="var(--mute)" stroke-dasharray="5 4"/><path d="M120 20 L120 145" stroke="#e0402a" stroke-width="3.5"/><path d="M120 145 L180 145" stroke="#2747d8" stroke-width="3"/><path d="M120 20 L180 145" stroke="#0f8b8d" stroke-width="3"/></g><circle cx="120" cy="145" r="3.5" fill="#e0402a"/><text x="100" y="95" fill="#e0402a" font-size="13" font-weight="700">H</text><text x="135" y="160" fill="#2747d8" font-size="12" font-weight="700">a/2</text><text x="160" y="80" fill="#0f8b8d" font-size="13" font-weight="700">h ściany</text></svg>`;
+
+/* obrazki na kartach */
+const pics={
+log:`<svg viewBox="0 0 160 90"><path d="M10 80 H150 M40 5 V85" stroke="#ffffff70"/><path d="M12 78 C60 75 80 65 100 45 S135 8 140 4" fill="none" stroke="#fff" stroke-width="4"/><path d="M44 88 C46 60 52 50 70 42 S120 30 150 26" fill="none" stroke="#ffd34d" stroke-width="4"/><text x="104" y="22" fill="#fff" font-size="12" font-family="Lexend">2ˣ</text><text x="120" y="44" fill="#ffd34d" font-size="12" font-family="Lexend">log₂x</text></svg>`,
+geo:`<svg viewBox="0 0 160 90"><path d="M10 60 H150 M60 5 V85" stroke="#ffffff70"/><circle cx="95" cy="38" r="26" fill="none" stroke="#fff" stroke-width="4"/><circle cx="95" cy="38" r="3" fill="#fff"/><path d="M30 75 L130 20" stroke="#ffd34d" stroke-width="4"/><circle cx="30" cy="75" r="4" fill="#ffd34d"/><circle cx="130" cy="20" r="4" fill="#ffd34d"/></svg>`,
+ciagi:`<svg viewBox="0 0 160 90">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${18+i*21}" cy="${78-i*9}" r="6" fill="#fff"/>`).join('')}${[0,1,2,3,4].map(i=>`<circle cx="${18+i*21}" cy="${80-2**i*4.3}" r="5" fill="#ffd34d"/>`).join('')}</svg>`,
+bryly:`<svg viewBox="0 0 160 90"><g fill="none" stroke="#fff" stroke-width="3"><path d="M15 80 H65 L80 68 V20 H30 L15 32 Z M15 32 H65 V80 M65 32 L80 20"/></g><g fill="none" stroke="#ffd34d" stroke-width="3"><path d="M95 80 H140 L150 70 M95 80 L125 12 L140 80 M125 12 L150 70"/></g></svg>`,
+rozp:`<svg viewBox="0 0 160 90"><rect x="12" y="14" width="64" height="62" rx="8" fill="#fff"/><path d="M22 30h44M22 42h36M22 54h44M22 66h24" stroke="#1b2133" stroke-width="4" stroke-linecap="round"/><path d="M84 45h18m-7-6 7 6-7 6" stroke="#ffd34d" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="110" y="12" width="38" height="20" rx="5" fill="#ffffff70"/><rect x="110" y="36" width="38" height="20" rx="5" fill="#ffd34d"/><rect x="110" y="60" width="38" height="20" rx="5" fill="#ffffff70"/></svg>`,
+ustny:`<svg viewBox="0 0 160 90"><rect x="20" y="14" width="80" height="54" rx="8" fill="#fff"/><path d="M40 68 L36 82 L54 68" fill="#fff"/><text x="60" y="50" text-anchor="middle" font-size="30" font-weight="700" fill="#1b2133" font-family="Lexend">?</text><rect x="78" y="30" width="66" height="44" rx="8" fill="#ffd34d"/><text x="111" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2133" font-family="Lexend">a²+b²</text></svg>`
+};
+
+/* ============ DZIAŁY: TEORIA + ZADANIA ============ */
+const TOP={};
+
+TOP.log={name:'Funkcja wykładnicza i logarytmiczna',short:'Logarytmy',c:'#2747d8',
+desc:'Potęgi, funkcja wykładnicza, logarytmy i ich zastosowania (pH, decybele, skala Richtera).',
+theory:()=>[
+{h:'1. Działania na potęgach — to musisz mieć w małym palcu',b:R`<ul>
+<li>\(a^0=1\), \(a^1=a\)</li>
+<li>\(a^{-n}=\dfrac{1}{a^n}\) — minus w wykładniku = odwrotność, np. \(2^{-3}=\frac18\), \(\left(\frac12\right)^{-2}=4\)</li>
+<li>\(a^{\frac{m}{n}}=\sqrt[n]{a^m}\), np. \(8^{\frac23}=\sqrt[3]{8^2}=4\), \(\sqrt{2}=2^{\frac12}\)</li>
+<li>\(a^x\cdot a^y=a^{x+y}\), \(\;\dfrac{a^x}{a^y}=a^{x-y}\), \(\;(a^x)^y=a^{x\cdot y}\), \(\;(ab)^x=a^xb^x\)</li></ul>
+<div class="tip"><b>Złota zasada:</b> sprowadzaj wszystko do tej samej podstawy. \(4=2^2,\ 8=2^3,\ 9=3^2,\ 27=3^3,\ \frac14=2^{-2},\ \sqrt[3]{2}=2^{\frac13}\).</div>
+<p><b>Potęga o wykładniku rzeczywistym</b> (np. \(2^{\sqrt2}\)): dla \(a>0\) liczbę \(a^x\) definiujemy jako granicę potęg \(a^{w_n}\), gdzie \(w_n\) to liczby wymierne coraz bliższe \(x\) (np. \(1{,}4;\ 1{,}41;\ 1{,}414\ldots\)). Wszystkie wzory powyżej dalej działają.</p>`},
+{h:'2. Funkcja wykładnicza \\(f(x)=a^x\\)',b:R`<p>Warunek: \(a>0\) i \(a\neq1\).</p>
+<div class="fig"><figure>${plot([{f:x=>2**x,c:'#2747d8',l:'2ˣ (a>1)',lx:1.1,ly:4.4},{f:x=>0.5**x,c:'#e0402a',l:'(½)ˣ',lx:-3.6,ly:4.4}],{x0:-4,x1:4,y0:-1,y1:6})}<figcaption>Obie przechodzą przez (0, 1), żadna nie dotyka osi x.</figcaption></figure></div>
+<table><tr><th>Cecha</th><th>Odpowiedź</th></tr>
+<tr><td>Dziedzina</td><td>\(\mathbb R\)</td></tr><tr><td>Zbiór wartości</td><td>\((0;\infty)\) — zawsze dodatnia</td></tr>
+<tr><td>Miejsca zerowe</td><td>brak</td></tr><tr><td>Punkt stały</td><td>\((0,1)\), bo \(a^0=1\)</td></tr>
+<tr><td>Asymptota</td><td>pozioma \(y=0\)</td></tr><tr><td>Monotoniczność</td><td>\(a>1\) rosnąca, \(0<a<1\) malejąca</td></tr></table>
+<h3>Przesunięcia i odbicia (dotyczą każdej funkcji)</h3><ul>
+<li>\(f(x-p)\) — w <b>prawo</b> o \(p\) (minus = w prawo!), \(f(x+p)\) — w lewo</li>
+<li>\(f(x)+q\) — w górę o \(q\). Wtedy asymptota to \(y=q\), a zbiór wartości \((q;\infty)\)</li>
+<li>\(-f(x)\) — odbicie względem osi <b>OX</b>; \(f(-x)\) — odbicie względem osi <b>OY</b></li></ul>
+<div class="tip">Przykład: \(f(x)=2^x-3\): asymptota \(y=-3\), ZW \(=(-3;\infty)\). Przesunięcie \(3^x\) o 2 w prawo: \(3^{x-2}=\frac{3^x}{9}\).</div>`},
+{h:'3. Logarytm — co to jest',b:R`<p class="tip" style="font-size:18px">\(\log_a b=c \iff a^c=b\) &nbsp; „do jakiej potęgi podnieść \(a\), żeby dostać \(b\)?”</p>
+<p>Warunki: podstawa \(a>0,\ a\neq1\), liczba logarytmowana \(b>0\).</p>
+<p><b>Logarytm dziesiętny</b> to logarytm o podstawie 10, piszemy bez podstawy: \(\log 1000=3\), \(\log 0{,}01=-2\).</p>
+<ul><li>\(\log_a1=0\), \(\log_a a=1\), \(\log_a a^k=k\)</li><li>\(a^{\log_a b}=b\), np. \(10^{\log 7}=7\)</li></ul>
+<p>Przykłady: \(\log_2 8=3\) bo \(2^3=8\); \(\log_3\frac19=-2\) bo \(3^{-2}=\frac19\); \(\log_4 2=\frac12\) bo \(4^{\frac12}=2\); \(\log_2\sqrt2=\frac12\).</p>`},
+{h:'4. Wzory na logarytmy',b:R`<ul>
+<li>iloczyn: \(\log_a(x\cdot y)=\log_a x+\log_a y\)</li>
+<li>iloraz: \(\log_a\dfrac{x}{y}=\log_a x-\log_a y\)</li>
+<li>potęga: \(\log_a x^k=k\cdot\log_a x\)</li>
+<li>zmiana podstawy: \(\log_a b=\dfrac{\log_c b}{\log_c a}\), np. \(\log_4 8=\frac{\log_2 8}{\log_2 4}=\frac32\)</li></ul>
+<div class="tip">Przykład: \(\log 150\) gdy \(\log5=a,\ \log6=b\): \(150=5\cdot5\cdot6\), więc \(\log150=2a+b\).<br>\(\log_6 4+\log_6 9=\log_6 36=2\).</div>`},
+{h:'5. Funkcja logarytmiczna \\(f(x)=\\log_a x\\)',b:R`<div class="fig"><figure>${plot([{f:x=>Math.log2(x),c:'#2747d8',l:'log₂x',lx:4.6,ly:2.6},{f:x=>-Math.log2(x),c:'#e0402a',l:'log½ x',lx:4.6,ly:-2.6}],{x0:-1,x1:7,y0:-3.5,y1:3.5})}<figcaption>Obie przechodzą przez (1, 0), nie dotykają osi y.</figcaption></figure></div>
+<table><tr><th>Cecha</th><th>Odpowiedź</th></tr>
+<tr><td>Dziedzina</td><td>\((0;\infty)\) — logarytmujemy tylko dodatnie!</td></tr><tr><td>Zbiór wartości</td><td>\(\mathbb R\)</td></tr>
+<tr><td>Miejsce zerowe</td><td>\(x=1\)</td></tr><tr><td>Asymptota</td><td>pionowa \(x=0\)</td></tr>
+<tr><td>Monotoniczność</td><td>\(a>1\) rosnąca, \(0<a<1\) malejąca</td></tr></table>
+<p>Wykres \(\log_a x\) to odbicie wykresu \(a^x\) względem prostej \(y=x\).</p>
+<div class="tip">\(f(x)=\log_3(x+2)-1\): asymptota pionowa \(x=-2\) (zeruje się wnętrze nawiasu). Dziedzina \(\log_2 x^2\): \(x^2>0\iff x\neq0\).</div>`},
+{h:'6. Nierówności i porównywanie',b:R`<ul><li>Podstawa \(>1\): znak nierówności <b>zostaje</b>.</li><li>Podstawa między 0 a 1: znak się <b>odwraca</b>.</li></ul>
+<p>\(\log_{\frac12}x^2>\log_{\frac12}9 \Rightarrow x^2<9\) i \(x\neq0\) → \(x\in(-3;3)\setminus\{0\}\).</p>
+<p>\(\left(\frac23\right)^{a}\) vs \(\left(\frac23\right)^{b}\): podstawa \(<1\), więc większy wykładnik → mniejsza liczba.</p>`},
+{h:'7. Zastosowania (zadania z ramką)',b:R`<ul><li><b>pH</b> \(=-\log[H^+]\). Np. \([H^+]=10^{-4}\Rightarrow pH=4\).</li>
+<li><b>Decybele</b> \(L=10\log\frac{I}{I_0}\). Każde <b>+10 dB</b> to natężenie <b>×10</b>. Różnica 40 dB → \(10^4=10\,000\) razy.</li>
+<li><b>Richter</b> \(M=\frac23\log E-2{,}9\): podstaw \(M\), wylicz \(\log E\), potem \(E=10^{\log E}\).</li></ul>
+<div class="tip">W takich zadaniach nie trzeba rozumieć fizyki — tylko podstawić do wzoru i użyć definicji logarytmu.</div>`}
+],
+tasks:[
+{q:R`Jeżeli \(\log2=a\) i \(\log3=b\), to \(\log12\) jest równy:`,o:[R`\(2a+b\)`,R`\(a^2+b\)`,R`\(2ab\)`,R`\(a+b\)`],a:0,s:[R`Rozłóż 12 na czynniki, które znasz: \(12=2\cdot2\cdot3\).`,R`Logarytm iloczynu to suma logarytmów: \(\log12=\log2+\log2+\log3\).`,R`\(=a+a+b=2a+b\). Odpowiedź: \(2a+b\).`]},
+{q:R`Punkt \(P(9,\,-2)\) należy do wykresu \(f(x)=\log_a x\). Który punkt też należy do tego wykresu?`,o:[R`\(\left(\tfrac13,\,1\right)\)`,R`\((3,\,1)\)`,R`\(\left(\tfrac19,\,-2\right)\)`,R`\((1,\,1)\)`],a:0,s:[R`Podstaw punkt: \(\log_a 9=-2\iff a^{-2}=9\).`,R`\(a^{-2}=\frac1{a^2}=9\Rightarrow a^2=\frac19\Rightarrow a=\frac13\).`,R`Sprawdź: \(\log_{\frac13}\frac13=1\) ✓. Pozostałe: \(\log_{\frac13}3=-1\), \(\log_{\frac13}\frac19=2\), \(\log_{\frac13}1=0\).`]},
+{q:R`Wartość wyrażenia \(\log_9 27+\log_3\sqrt3\) jest równa wartości wyrażenia:`,o:[R`\(\log_2 4\)`,R`\(\log_4 2\)`,R`\(\log_{\frac12}4\)`,R`\(\log_3 6\)`],a:0,s:[R`\(\log_9 27\): szukamy \(c\), że \(9^c=27\), czyli \(3^{2c}=3^3\Rightarrow c=\frac32\).`,R`\(\log_3\sqrt3=\log_3 3^{\frac12}=\frac12\).`,R`Suma: \(\frac32+\frac12=2\). A \(\log_24=2\) ✓.`]},
+{q:R`Punkt \(\left(a,\,\tfrac19\right)\) należy do wykresu \(f(x)=\left(\dfrac{\sqrt{27}}{3}\right)^x\). Zatem:`,o:[R`\(a=4\)`,R`\(a=-4\)`,R`\(a=-2\)`,R`\(a=2\)`],a:1,s:[R`Uprość podstawę: \(\sqrt{27}=3^{\frac32}\), więc \(\frac{3^{\frac32}}{3}=3^{\frac12}\).`,R`Równanie: \(\left(3^{\frac12}\right)^a=\frac19=3^{-2}\Rightarrow 3^{\frac a2}=3^{-2}\).`,R`\(\frac a2=-2\Rightarrow a=-4\).`]},
+{q:R`Które wyrażenie ma tę samą wartość co \(\left(3^{\sqrt2-1}\right)^{\sqrt2+1}\)?`,o:[R`\(\left(2^{\sqrt3-1}\right)^{\sqrt3+1}\)`,R`\(\left(9^{\sqrt5-2}\right)^{\sqrt5+2}\)`,R`\(\left(3^{\sqrt7-\sqrt6}\right)^{\sqrt7+\sqrt6}\)`,R`\(\left(3^{\sqrt3+1}\right)^{\sqrt3-1}\)`],a:2,s:[R`Potęga potęgi: mnożymy wykładniki. \((\sqrt2-1)(\sqrt2+1)=2-1=1\) (wzór \((a-b)(a+b)=a^2-b^2\)).`,R`Czyli szukamy wyrażenia równego \(3^1=3\).`,R`C: \((\sqrt7-\sqrt6)(\sqrt7+\sqrt6)=7-6=1\), więc \(3^1=3\) ✓. (A daje \(2^2=4\), B \(9^1\), D \(3^2\).)`]},
+{q:R`Wiadomo, że \(\log_2 m=-\tfrac13\). Liczba \(\log_2\dfrac{32}{m^3}\) jest równa:`,o:[R`\(4\)`,R`\(6\)`,R`\(5\)`,R`\(8\)`],a:1,s:[R`Iloraz → różnica: \(\log_2 32-\log_2 m^3\).`,R`\(\log_2 32=5\), a \(\log_2 m^3=3\log_2 m=3\cdot\left(-\frac13\right)=-1\).`,R`\(5-(-1)=6\).`]},
+{q:R`Liczbę \(2\log_3 4-\log_3 2\) można zapisać jako:`,o:[R`\(\log_3 8\)`,R`\(\log_3 6\)`,R`\(\log_3 2\)`,R`\(\log_3 14\)`],a:0,s:[R`Współczynnik wchodzi do wykładnika: \(2\log_3 4=\log_3 4^2=\log_3 16\).`,R`Różnica → iloraz: \(\log_3 16-\log_3 2=\log_3\frac{16}{2}\).`,R`\(=\log_3 8\).`]},
+{q:R`Wartość wyrażenia \(\log_3\big(\log_2(\log 10^8)\big)\) jest równa:`,o:[R`\(0\)`,R`\(1\)`,R`\(2\)`,R`\(3\)`],a:1,s:[R`Licz od środka: \(\log10^8=8\).`,R`\(\log_2 8=3\).`,R`\(\log_3 3=1\).`]},
+{q:R`Które wyrażenie jest równe 3?`,o:[R`\(\sqrt{10^{\log 9}}\)`,R`\(100^{\log\sqrt2}\)`,R`\(\sqrt[3]{10^{\log 8}}\)`,R`\(0{,}01^{\log 3}\)`],a:0,s:[R`Klucz: \(10^{\log x}=x\).`,R`A: \(\sqrt{10^{\log9}}=\sqrt9=3\) ✓.`,R`Dla porównania: B \(=(10^{\log\sqrt2})^2=2\), C \(=\sqrt[3]8=2\), D \(=(10^{\log3})^{-2}=\frac19\).`]},
+{q:R`Poziom natężenia dźwięku \(L=10\log\frac{I}{I_0}\). Na lekcji jest 40 dB, na przerwie 70 dB. Ile razy większe jest natężenie dźwięku na przerwie?`,o:[R`30 razy`,R`100 razy`,R`1000 razy`,R`1,75 razy`],a:2,s:[R`40 dB: \(\log\frac{I_1}{I_0}=4\Rightarrow I_1=10^4 I_0\). 70 dB: \(I_2=10^7 I_0\).`,R`Iloraz: \(\frac{I_2}{I_1}=\frac{10^7}{10^4}=10^3\).`,R`1000 razy. (Skrót: każde +10 dB to ×10; +30 dB → ×1000.)`]},
+{q:R`\(pH=-\log[H^+]\). Oblicz w przybliżeniu pH roztworu, w którym \([H^+]=2\cdot10^{-5}\). Przyjmij \(\log2\approx0{,}3\).`,o:[R`\(4{,}3\)`,R`\(4{,}7\)`,R`\(5{,}3\)`,R`\(5{,}7\)`],a:1,s:[R`\(\log(2\cdot10^{-5})=\log2+\log10^{-5}=0{,}3+(-5)=-4{,}7\).`,R`\(pH=-(-4{,}7)=4{,}7\).`]},
+{q:R`Magnituda \(M=\frac23\log E-2{,}9\). Jaka była energia \(E\) trzęsienia o magnitudzie \(5{,}1\)?`,o:[R`\(10^{10}\) J`,R`\(10^{12}\) J`,R`\(10^{14}\) J`,R`\(10^{8}\) J`],a:1,s:[R`\(5{,}1=\frac23\log E-2{,}9\Rightarrow\frac23\log E=8\).`,R`\(\log E=8\cdot\frac32=12\).`,R`\(E=10^{12}\) J.`]},
+{q:R`Asymptotą pionową wykresu \(f(x)=\log_2(x-3)+1\) jest prosta:`,o:[R`\(y=3\)`,R`\(x=3\)`,R`\(x=-3\)`,R`\(y=1\)`],a:1,s:[R`Funkcja \(\log_2 x\) ma asymptotę \(x=0\) — tam, gdzie wnętrze logarytmu = 0.`,R`Tu wnętrze to \(x-3=0\Rightarrow x=3\). „+1” przesuwa w górę, nie zmienia asymptoty pionowej.`]},
+{q:R`Która funkcja ma miejsce zerowe \(-1\) i asymptotę \(x=-3\)?`,o:[R`\(f(x)=\log_2(x+3)\)`,R`\(f(x)=\log_2\dfrac{x+3}{2}\)`,R`\(f(x)=\log_2(2x+6)\)`,R`\(f(x)=\log_2(x+1)\)`],a:1,s:[R`Asymptota: wnętrze \(=0\). A, B, C mają \(x+3=0\Rightarrow x=-3\) ✓; D ma \(x=-1\) ✗.`,R`Miejsce zerowe: logarytm \(=0\) gdy wnętrze \(=1\).`,R`B: \(\frac{x+3}{2}=1\Rightarrow x=-1\) ✓. (A daje \(x=-2\), C daje \(x=-2{,}5\).)`]},
+{q:R`Dziedziną funkcji \(f(x)=\log(x^2-4)\) jest:`,o:[R`\(\mathbb R\)`,R`\((-2;2)\)`,R`\((-\infty;-2)\cup(2;\infty)\)`,R`\((4;\infty)\)`],a:2,s:[R`Liczba logarytmowana musi być dodatnia: \(x^2-4>0\).`,R`\((x-2)(x+2)>0\) — parabola ramionami w górę, miejsca zerowe \(-2\) i \(2\), dodatnia „na zewnątrz”.`,R`\(x\in(-\infty;-2)\cup(2;\infty)\).`]},
+{q:R`Wiadomo, że \(\log_2 3\approx1{,}58\) i \(\log_2 5\approx2{,}32\). Ile wynosi w przybliżeniu \(\log_2 45\)?`,o:[R`\(5{,}48\)`,R`\(3{,}90\)`,R`\(6{,}06\)`,R`\(3{,}67\)`],a:0,s:[R`\(45=3\cdot3\cdot5=3^2\cdot5\).`,R`\(\log_2 45=2\log_2 3+\log_2 5\approx2\cdot1{,}58+2{,}32\).`,R`\(=3{,}16+2{,}32=5{,}48\).`]},
+{q:R`Zbiór rozwiązań nierówności \(\log_{\frac12}x^2>\log_{\frac12}4\) to:`,o:[R`\((2;\infty)\)`,R`\((-2;2)\setminus\{0\}\)`,R`\((-\infty;-2)\cup(2;\infty)\)`,R`\((-2;2)\)`],a:1,s:[R`Dziedzina: \(x^2>0\Rightarrow x\neq0\).`,R`Podstawa \(\frac12<1\) — <b>odwracamy</b> znak: \(x^2<4\Rightarrow x\in(-2;2)\).`,R`Wyrzucamy zero: \((-2;2)\setminus\{0\}\).`]},
+{q:R`Dane są \(a=\left(\frac34\right)^{\sqrt5-1}\) i \(b=\left(\frac34\right)^{\sqrt2+1}\). Prawdą jest, że:`,o:[R`\(a>b\)`,R`\(a=b\)`,R`\(a<b\)`,R`\(a\cdot b=1\)`],a:0,s:[R`Porównaj wykładniki: \(\sqrt5-1\approx1{,}24\), \(\sqrt2+1\approx2{,}41\).`,R`Podstawa \(\frac34<1\) → funkcja malejąca: większy wykładnik daje mniejszą liczbę.`,R`Więc \(b<a\), czyli \(a>b\).`]},
+{q:R`Wykres \(f(x)=a^x\) przechodzi przez punkt \((-2,\,9)\). Wynika z tego, że:`,o:[R`\(a=3\) i do wykresu należy \((2,9)\)`,R`\(a=\frac13\) i do wykresu należy \((-1,3)\)`,R`\(a=\frac13\) i do wykresu należy \((1,3)\)`,R`\(a=3\) i do wykresu należy \(\left(-1,\frac13\right)\)`],a:1,s:[R`\(a^{-2}=9\Rightarrow\frac1{a^2}=9\Rightarrow a=\frac13\) (bo \(a>0\)).`,R`Sprawdź punkt: \(\left(\frac13\right)^{-1}=3\) ✓, więc \((-1,3)\) należy.`]},
+{q:R`Wykres \(f(x)=2^{x+1}\) odbijamy symetrycznie względem osi \(OX\). Otrzymujemy:`,o:[R`\(g(x)=\left(\frac12\right)^{x+1}\)`,R`\(g(x)=-2^{x+1}\)`,R`\(g(x)=2^{-x-1}\)`,R`\(g(x)=-\left(\frac12\right)^{x+1}\)`],a:1,s:[R`Odbicie względem osi \(OX\): \(g(x)=-f(x)\) (y zmienia znak).`,R`\(g(x)=-2^{x+1}\). (Odbicie względem \(OY\) byłoby \(f(-x)\).)`]},
+{q:R`Wskaż funkcję malejącą.`,o:[R`\(f(x)=2^{x-3}\)`,R`\(f(x)=\left(\frac12\right)^{1-x}\)`,R`\(f(x)=3^{4-2x}\)`,R`\(f(x)=\left(\frac34\right)^{-x}\)`],a:2,s:[R`Sprowadź do postaci \(a^x\cdot\)stała i sprawdź, czy \(a>1\) czy \(a<1\).`,R`B: \(\left(\frac12\right)^{1-x}=2^{x-1}\) rosnąca. D: \(\left(\frac34\right)^{-x}=\left(\frac43\right)^x\) rosnąca.`,R`C: \(3^{4-2x}=81\cdot\left(\frac19\right)^x\) — podstawa \(\frac19<1\), więc malejąca ✓.`]},
+{q:R`Zbiorem wartości funkcji \(f(x)=3^x+1\) jest:`,o:[R`\((0;\infty)\)`,R`\((1;\infty)\)`,R`\((-\infty;1)\)`,R`\(\mathbb R\)`],a:1,s:[R`\(3^x\) przyjmuje wartości \((0;\infty)\).`,R`„+1” przesuwa wykres o 1 w górę: \((1;\infty)\). Asymptota \(y=1\).`]},
+{q:R`Najmniejszą liczbą całkowitą \(x\) spełniającą \(x>\log_3 20\) jest:`,o:[R`\(2\)`,R`\(3\)`,R`\(6\)`,R`\(7\)`],a:1,s:[R`Szukaj potęg trójki wokół 20: \(3^2=9<20<27=3^3\).`,R`Więc \(2<\log_3 20<3\).`,R`Najmniejsza całkowita większa: \(3\).`]},
+{q:R`Wykres \(f(x)=3^x\) przesuwamy o 2 jednostki w prawo. Otrzymujemy:`,o:[R`\(g(x)=\dfrac{3^x}{9}\)`,R`\(g(x)=9\cdot3^x\)`,R`\(g(x)=3^x-2\)`,R`\(g(x)=3^x+2\)`],a:0,s:[R`W prawo o 2: \(g(x)=f(x-2)=3^{x-2}\).`,R`\(3^{x-2}=\frac{3^x}{3^2}=\frac{3^x}{9}\).`]},
+{q:R`Dane są \(x=\left(5^{\frac12}\right)^{\frac23}\) i \(y=\left(5^{\frac23}\right)^{2}\). Prawdą jest, że:`,o:[R`\(y=5x\)`,R`\(x>y\)`,R`\(x+y=5\)`,R`\(xy=5\)`],a:0,s:[R`\(x=5^{\frac12\cdot\frac23}=5^{\frac13}\), \(\;y=5^{\frac23\cdot2}=5^{\frac43}\).`,R`\(\frac yx=5^{\frac43-\frac13}=5^1=5\Rightarrow y=5x\).`]},
+{q:R`Która liczba jest największa?`,o:[R`\(\left(\frac12\right)^{-2}\)`,R`\(\left(\frac12\right)^{-\sqrt3}\)`,R`\(\left(\frac12\right)^{0}\)`,R`\(\left(\frac12\right)^{\sqrt2}\)`],a:0,s:[R`Podstawa \(\frac12<1\) → im <b>mniejszy</b> wykładnik, tym większa liczba.`,R`Wykładniki: \(-2<-\sqrt3\approx-1{,}73<0<\sqrt2\).`,R`Najmniejszy wykładnik to \(-2\): \(\left(\frac12\right)^{-2}=4\) — największa.`]}
+]};
+
+TOP.geo={name:'Geometria analityczna',short:'Geometria',c:'#e0402a',
+desc:'Odległość punktów, środek odcinka, równanie okręgu, położenie okręgów i symetrie.',
+theory:()=>[
+{h:'1. Odległość i środek odcinka',b:R`<p>Dla \(A(x_A,y_A)\), \(B(x_B,y_B)\):</p>
+\[|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\qquad S=\left(\frac{x_A+x_B}{2},\ \frac{y_A+y_B}{2}\right)\]
+<div class="tip">Przykład: \(A(1,2),\ B(4,6)\): \(|AB|=\sqrt{3^2+4^2}=5\), \(S=\left(\frac52,4\right)\).<br>
+Gdy znasz środek \(S\) i koniec \(A\): \(B=(2x_S-x_A,\ 2y_S-y_A)\).</div>
+<p>Odległość to po prostu Pitagoras: różnica x-ów i różnica y-ów to przyprostokątne.</p>`},
+{h:'2. Równanie okręgu',b:R`\[(x-a)^2+(y-b)^2=r^2\]<p>Środek \(S(a,b)\), promień \(r\).</p>
+<div class="tip"><b>Pułapka ze znakami:</b> \((x+3)^2+(y-1)^2=4\) ma środek \((-3,\ 1)\) i promień \(2\) (nie 4!).<br>\(x^2+(y+3)^2=5\): środek \((0,-3)\), \(r=\sqrt5\).</div>
+<p>Czy punkt należy do okręgu? Podstaw jego współrzędne — jeśli wyjdzie równość, należy.</p>
+<p>Okrąg a osie: odległość środka od osi OX to \(|b|\), od osi OY to \(|a|\). Jeśli jest mniejsza od \(r\) — okrąg przecina tę oś.</p>`},
+{h:'3. Położenie dwóch okręgów',b:R`<p>Policz \(d=|S_1S_2|\) i porównaj z \(r_1+r_2\) oraz \(|r_1-r_2|\).</p>
+<div class="fig">${circles(7.5,2.5,2,'d > r₁+r₂: rozłączne zewn. (0)')}${circles(4.5,2.5,2,'d = r₁+r₂: styczne zewn. (1)')}${circles(3,2.5,2,'|r₁−r₂| < d < r₁+r₂: przecinają się (2)')}${circles(1,3.5,2.5,'d = |r₁−r₂|: styczne wewn. (1)')}${circles(0.6,4,1.5,'d < |r₁−r₂|: jeden w drugim (0)')}</div>
+<p>W nawiasie liczba punktów wspólnych. Szczególny przypadek: \(d=0\) — okręgi współśrodkowe.</p>`},
+{h:'4. Prosta a okrąg',b:R`<p>\(d\) — odległość środka okręgu od prostej.</p><ul><li>\(d>r\): prosta rozłączna (0 punktów)</li><li>\(d=r\): styczna (1 punkt)</li><li>\(d<r\): sieczna (2 punkty)</li></ul>
+<p>Przecięcie prostej z osiami: z osią OY wstaw \(x=0\), z osią OX wstaw \(y=0\).</p>`},
+{h:'5. Symetrie',b:R`<p><b>Symetria osiowa</b> względem prostej \(k\): punkt \(A\) przechodzi na \(A'\) tak, że \(k\) jest symetralną odcinka \(AA'\) (jak odbicie w lustrze). <b>Symetria środkowa</b> względem punktu \(S\): \(S\) jest środkiem odcinka \(AA'\) (obrót o 180°).</p>
+<table><tr><th>Względem</th><th>\(A(x,y)\to\)</th></tr><tr><td>osi OX</td><td>\((x,\,-y)\)</td></tr><tr><td>osi OY</td><td>\((-x,\,y)\)</td></tr><tr><td>początku \((0,0)\)</td><td>\((-x,\,-y)\)</td></tr><tr><td>punktu \(P\)</td><td>\(P\) to środek \(AA'\)</td></tr></table>
+<div class="tip">Zapamiętaj: względem osi OX zmienia się znak <b>y</b> (ta współrzędna, której oś NIE nazywa).<br>Obraz okręgu = okrąg o przekształconym środku i tym samym promieniu.</div>`}
+],
+tasks:[
+{q:R`Punkt symetryczny do \(P(2-\sqrt3,\ 5)\) względem osi \(OY\) to:`,o:[R`\((2-\sqrt3,\,-5)\)`,R`\((\sqrt3-2,\,5)\)`,R`\((\sqrt3-2,\,-5)\)`,R`\((2+\sqrt3,\,5)\)`],a:1,s:[R`Względem osi OY: \((x,y)\to(-x,y)\).`,R`\(-(2-\sqrt3)=\sqrt3-2\). Wynik: \((\sqrt3-2,\ 5)\).`]},
+{q:R`Obrazem okręgu \((x+3)^2+(y-1)^2=4\) w symetrii względem osi \(OX\) jest okrąg:`,o:[R`\((x-3)^2+(y-1)^2=4\)`,R`\((x+3)^2+(y+1)^2=4\)`,R`\((x-3)^2+(y+1)^2=4\)`,R`\((x+3)^2+(y-1)^2=4\)`],a:1,s:[R`Środek: \((-3,\ 1)\), promień 2.`,R`Względem OX: \((-3,1)\to(-3,-1)\).`,R`Nowe równanie: \((x+3)^2+(y+1)^2=4\).`]},
+{q:R`Który okrąg jest styczny do okręgu \((x-1)^2+(y+2)^2=9\)?`,o:[R`\((x-5)^2+(y-1)^2=4\)`,R`\((x-7)^2+(y-2)^2=1\)`,R`\((x+2)^2+(y-2)^2=9\)`,R`\((x-1)^2+(y-2)^2=16\)`],a:0,s:[R`Dany okrąg: \(S_1(1,-2)\), \(r_1=3\). Styczne, gdy \(d=r_1+r_2\) lub \(d=|r_1-r_2|\).`,R`A: \(S_2(5,1)\), \(r_2=2\). \(d=\sqrt{4^2+3^2}=5=3+2\) ✓ styczne zewnętrznie.`,R`Dla porównania C: \(d=5\), \(r_1+r_2=6\) → przecinają się.`]},
+{q:R`Ile punktów wspólnych mają okręgi \(x^2+(y+1)^2=1\) i \((x-3)^2+(y-3)^2=16\)?`,o:[R`0`,R`1`,R`2`,R`3`],a:1,s:[R`\(S_1(0,-1),\ r_1=1\); \(S_2(3,3),\ r_2=4\).`,R`\(d=\sqrt{3^2+4^2}=5\).`,R`\(r_1+r_2=5=d\) → styczne zewnętrznie → 1 punkt.`]},
+{q:R`Punkty \(A(1+\sqrt2,\ 3)\) i \(C(3-\sqrt2,\ -1+2\sqrt3)\) to przeciwległe wierzchołki rombu. Środek symetrii rombu to:`,o:[R`\((2,\ 1+\sqrt3)\)`,R`\((1,\ \sqrt3)\)`,R`\((2-\sqrt2,\ 2\sqrt3)\)`,R`\((2,\ 2\sqrt3)\)`],a:0,s:[R`Środek symetrii rombu = środek przekątnej \(AC\).`,R`\(x=\frac{1+\sqrt2+3-\sqrt2}{2}=\frac42=2\).`,R`\(y=\frac{3+(-1+2\sqrt3)}{2}=\frac{2+2\sqrt3}{2}=1+\sqrt3\).`]},
+{q:R`Obrazem punktu \(A(-2,5)\) w symetrii względem punktu \(P\) jest \(B(4,1)\). Zatem:`,o:[R`\(P(1,3)\)`,R`\(P(3,-2)\)`,R`\(P(6,-4)\)`,R`\(P(2,6)\)`],a:0,s:[R`W symetrii środkowej \(P\) jest środkiem odcinka \(AB\).`,R`\(P=\left(\frac{-2+4}{2},\frac{5+1}{2}\right)=(1,3)\).`]},
+{q:R`Dane są \(A(2,1),\ B(-1,4),\ C(3,-2)\) oraz \(A'(-2,-1),\ B'(1,-4),\ C'(-3,2)\). Trójkąty \(ABC\) i \(A'B'C'\):`,o:[R`są symetryczne względem osi OX`,R`są symetryczne względem osi OY`,R`są symetryczne względem początku układu`,R`nie są przystające`],a:2,s:[R`Porównaj \(A(2,1)\) z \(A'(-2,-1)\): zmieniły się <b>oba</b> znaki.`,R`To samo dla B i C. \((x,y)\to(-x,-y)\) to symetria względem \((0,0)\).`]},
+{q:R`Punkt symetryczny do \(P(-4,\ 2)\) względem osi \(OX\) to:`,o:[R`\((4,2)\)`,R`\((-4,-2)\)`,R`\((4,-2)\)`,R`\((2,-4)\)`],a:1,s:[R`Względem OX zmieniamy znak y: \((x,y)\to(x,-y)\).`,R`\((-4,\ -2)\).`]},
+{q:R`Okręgi o promieniach 7 i 2 są wewnętrznie styczne. Odległość ich środków wynosi:`,o:[R`5`,R`9`,R`7`,R`2`],a:0,s:[R`Styczność wewnętrzna: \(d=|r_1-r_2|\).`,R`\(d=7-2=5\). (Zewnętrzna byłaby \(7+2=9\).)`]},
+{q:R`Odległość punktu \(A(1,-1)\) od środka odcinka \(BC\), gdzie \(B(-3,4)\), \(C(5,2)\), wynosi:`,o:[R`4`,R`2`,R`5`,R`\(3\sqrt2\)`],a:0,s:[R`Środek \(BC\): \(S=\left(\frac{-3+5}{2},\frac{4+2}{2}\right)=(1,3)\).`,R`\(|AS|=\sqrt{(1-1)^2+(3-(-1))^2}=\sqrt{16}=4\).`]},
+{q:R`Prosta \(3x-4y-12=0\) przecina osie układu w punktach \(A\) i \(B\). Środek odcinka \(AB\) to:`,o:[R`\(\left(2,\,-1\frac12\right)\)`,R`\(\left(-2,\,1\frac12\right)\)`,R`\(\left(1\frac12,\,-2\right)\)`,R`\(\left(2,\,1\frac12\right)\)`],a:0,s:[R`Oś OY (\(x=0\)): \(-4y-12=0\Rightarrow y=-3\) → \(A(0,-3)\).`,R`Oś OX (\(y=0\)): \(3x-12=0\Rightarrow x=4\) → \(B(4,0)\).`,R`Środek: \(\left(\frac{0+4}{2},\frac{-3+0}{2}\right)=\left(2,-1\frac12\right)\).`]},
+{q:R`Obwód trójkąta o wierzchołkach \(A(-1,2),\ B(2,6),\ C(2,2)\) wynosi:`,o:[R`12`,R`10`,R`14`,R`\(7+\sqrt5\)`],a:0,s:[R`\(|AB|=\sqrt{3^2+4^2}=5\).`,R`\(|BC|=\sqrt{0^2+4^2}=4\), \(\;|AC|=\sqrt{3^2+0^2}=3\).`,R`Obwód: \(5+4+3=12\).`]},
+{q:R`Która para punktów to końce odcinka dłuższego niż 10?`,o:[R`\((1,2)\) i \((7,10)\)`,R`\((0,0)\) i \((6,9)\)`,R`\((-2,3)\) i \((4,-4)\)`,R`\((5,5)\) i \((-3,-1)\)`],a:1,s:[R`Porównuj kwadraty długości z \(10^2=100\) — nie trzeba pierwiastkować.`,R`A: \(36+64=100\) (równe, nie większe). C: \(36+49=85\). D: \(64+36=100\).`,R`B: \(36+81=117>100\) ✓.`]},
+{q:R`Równanie okręgu o środku \(S(2,0)\) i promieniu \(r=\sqrt3\) to:`,o:[R`\((x+2)^2+y^2=3\)`,R`\((x-2)^2+y^2=\sqrt3\)`,R`\((x-2)^2+y^2=3\)`,R`\(x^2+(y-2)^2=3\)`],a:2,s:[R`Wzór: \((x-a)^2+(y-b)^2=r^2\), tu \(a=2,\ b=0\).`,R`\(r^2=(\sqrt3)^2=3\). Wynik: \((x-2)^2+y^2=3\).`]},
+{q:R`Okrąg o środku w \((0,0)\) przechodzi przez punkt \((\sqrt3,\,-1)\). Jego równanie to:`,o:[R`\(x^2+y^2=2\)`,R`\(x^2+y^2=4\)`,R`\(x^2+y^2=\sqrt2\)`,R`\(x^2+y^2=16\)`],a:1,s:[R`\(r^2\) to kwadrat odległości punktu od środka: \(r^2=(\sqrt3)^2+(-1)^2\).`,R`\(r^2=3+1=4\) → \(x^2+y^2=4\).`]},
+{q:R`Okrąg \((x+2)^2+(y-4)^2=5\):`,o:[R`przecina tylko oś OX`,R`przecina tylko oś OY`,R`przecina obie osie`,R`nie ma punktów wspólnych z osiami`],a:1,s:[R`Środek \((-2,4)\), \(r=\sqrt5\approx2{,}24\).`,R`Od osi OX odległość \(=|4|=4>2{,}24\) → nie przecina OX.`,R`Od osi OY odległość \(=|-2|=2<2{,}24\) → przecina OY. Odpowiedź: tylko OY.`]},
+{q:R`Do okręgu \((x-1)^2+(y+2)^2=9\) należy punkt:`,o:[R`\((1,1)\)`,R`\((4,1)\)`,R`\((-2,-5)\)`,R`\((1,-2)\)`],a:0,s:[R`Podstaw punkt do lewej strony i sprawdź, czy wychodzi 9.`,R`\((1,1)\): \(0^2+3^2=9\) ✓.`,R`\((4,1)\): \(9+9=18\); \((1,-2)\) to środek, daje 0.`]},
+{q:R`Dany jest okrąg \(O_1:\ x^2+y^2=20\). Który okrąg ma z nim dokładnie jeden punkt wspólny?`,o:[R`\((x-6)^2+(y-3)^2=5\)`,R`\((x-4)^2+(y-2)^2=45\)`,R`\((x+3)^2+(y-6)^2=9\)`,R`\((x-8)^2+(y-4)^2=4\)`],a:0,s:[R`\(O_1\): \(S(0,0)\), \(r_1=\sqrt{20}=2\sqrt5\).`,R`A: \(S_2(6,3)\), \(r_2=\sqrt5\), \(d=\sqrt{36+9}=\sqrt{45}=3\sqrt5\).`,R`\(r_1+r_2=2\sqrt5+\sqrt5=3\sqrt5=d\) → styczne → 1 punkt ✓.`]},
+{q:R`Środkiem odcinka \(AB\) jest \(S(5,1)\), a \(A(2,-3)\). Punkt \(B\) to:`,o:[R`\((8,5)\)`,R`\((3,4)\)`,R`\((3{,}5;\,-1)\)`,R`\((7,-2)\)`],a:0,s:[R`\(B=(2x_S-x_A,\ 2y_S-y_A)\).`,R`\(x_B=10-2=8\), \(y_B=2-(-3)=5\). \(B(8,5)\).`]},
+{q:R`Prosta \(y=5\) i okrąg \((x-3)^2+(y-2)^2=4\):`,o:[R`są rozłączne`,R`są styczne`,R`przecinają się w 2 punktach`,R`prosta przechodzi przez środek`],a:0,s:[R`Środek \((3,2)\), \(r=2\).`,R`Odległość środka od prostej \(y=5\): \(|5-2|=3\).`,R`\(3>2\) → rozłączne.`]}
+]};
+
+TOP.ciagi={name:'Ciągi',short:'Ciągi',c:'#0f8b8d',
+desc:'Ciąg arytmetyczny i geometryczny, sumy, monotoniczność i procent składany.',
+theory:()=>[
+{h:'1. Co to jest ciąg i jak go określić',b:R`<p><b>Ciąg</b> to funkcja określona na zbiorze liczb naturalnych dodatnich (\(1,2,3,\ldots\)). \(a_n\) to \(n\)-ty wyraz. Ciąg skończony: określony na \(\{1,2,\ldots,k\}\).</p>
+<p>Sposoby określenia ciągu:</p><ul>
+<li><b>wzorem ogólnym</b>: \(a_n=3n+1\) → \(4,7,10,\ldots\)</li>
+<li><b>rekurencyjnie</b>: \(a_1=4,\ a_{n+1}=a_n+3\) (pierwszy wyraz + przepis na następny)</li>
+<li><b>słownie</b>: „kolejne liczby parzyste”</li><li><b>wypisaniem wyrazów</b> lub <b>wykresem</b> (osobne kropki)</li></ul>
+<div class="tip">Jak obliczyć \(a_{n+1}\)? Wstaw \((n+1)\) w miejsce każdego \(n\): dla \(a_n=n^2-3n+5\): \(a_{n+1}=(n+1)^2-3(n+1)+5=n^2-n+3\).</div>`},
+{h:'2. Monotoniczność',b:R`<p>Badamy znak różnicy \(a_{n+1}-a_n\):</p><ul><li>\(>0\) dla każdego \(n\) → <b>rosnący</b></li><li>\(<0\) → <b>malejący</b></li><li>\(=0\) → <b>stały</b></li></ul>
+<p>Ciąg monotoniczny = rosnący, malejący, stały (albo niemalejący/nierosnący).</p>
+<div class="tip">\(a_n=5-3n\): \(a_{n+1}-a_n=(5-3n-3)-(5-3n)=-3<0\) → malejący.<br>Ciąg z \((-1)^n\) skacze plus/minus → nie jest monotoniczny.</div>`},
+{h:'3. Ciąg arytmetyczny',b:R`<p>Każdy następny wyraz = poprzedni <b>+ r</b> (różnica). Np. \(2,5,8,11\) (\(r=3\)).</p>
+\[a_n=a_1+(n-1)r\qquad S_n=\frac{a_1+a_n}{2}\cdot n=\frac{2a_1+(n-1)r}{2}\cdot n\]
+<ul><li>\(r=a_{n+1}-a_n\). Gdy \(a_n=7n-1\), to \(r=7\) (liczba przy \(n\)).</li>
+<li>Trzy kolejne wyrazy \(a,b,c\): \(b=\frac{a+c}{2}\) (środkowy = średnia).</li>
+<li>Gdy znasz \(a_k\) i \(a_m\): \(r=\frac{a_m-a_k}{m-k}\).</li></ul>`},
+{h:'4. Ciąg geometryczny',b:R`<p>Każdy następny wyraz = poprzedni <b>· q</b> (iloraz). Np. \(3,6,12,24\) (\(q=2\)).</p>
+\[a_n=a_1\cdot q^{\,n-1}\qquad S_n=a_1\cdot\frac{1-q^n}{1-q}\ \ (q\neq1),\qquad S_n=n\cdot a_1\ \ (q=1)\]
+<ul><li>\(q=\frac{a_{n+1}}{a_n}\).</li><li>Trzy kolejne wyrazy \(a,b,c\): \(b^2=a\cdot c\).</li><li>\(q=-1\): wyrazy na zmianę \(a_1,-a_1,a_1,\ldots\) (nieparzyste miejsca \(=a_1\)).</li></ul>
+<div class="tip"><b>Czy ciąg może być jednocześnie arytmetyczny i geometryczny?</b> Tak — każdy ciąg stały o wyrazach różnych od zera, np. \(5,5,5,\ldots\) (\(r=0\), \(q=1\)).</div>`},
+{h:'5. Procent składany',b:R`<p>Odsetki dopisywane są do kapitału i potem same zarabiają odsetki („procent od procentu”).</p>
+\[K_n=K_0\left(1+\frac{p}{100}\right)^n\]
+<p>Kapitalizacja \(k\) razy w roku (np. miesięczna \(k=12\), kwartalna \(k=4\), dzienna \(k=360\)):</p>
+\[K=K_0\left(1+\frac{p}{100\,k}\right)^{k\cdot\text{lata}}\]
+<div class="tip">10 000 zł, 4% rocznie, kapitalizacja miesięczna, 5 lat: \(10\,000\left(1+\frac{4}{1200}\right)^{60}=10\,000\left(\frac{301}{300}\right)^{60}\).<br><b>Odsetki</b> = kwota końcowa − wpłata. Zastosowania: lokaty, kredyty, wzrost cen (inflacja), wzrost populacji.</div>`},
+{h:'6. Sztuczki na sumy (pytania 25–29)',b:R`<ol><li>Wypisz pierwszy i ostatni wyraz.</li><li>Policz, ile ich jest: \(n=\frac{\text{ostatni}-\text{pierwszy}}{r}+1\).</li><li>\(S=\frac{\text{pierwszy}+\text{ostatni}}{2}\cdot n\).</li></ol>
+<p>„Podzielne przez 4 <b>lub</b> 7”: suma podzielnych przez 4 + suma podzielnych przez 7 − suma podzielnych przez 28 (bo te liczyliśmy dwa razy).</p>`}
+],
+tasks:[
+{q:R`Między liczby \(-2\) i \(10\) wstawiono pięć liczb tak, że wszystkie tworzą ciąg arytmetyczny. Różnica tego ciągu to:`,o:[R`\(2\)`,R`\(\frac{12}{5}\)`,R`\(\frac{12}{7}\)`,R`\(1\)`],a:0,s:[R`Razem wyrazów: \(2+5=7\). Czyli \(a_1=-2\), \(a_7=10\).`,R`\(a_7=a_1+6r\Rightarrow10=-2+6r\).`,R`\(6r=12\Rightarrow r=2\).`]},
+{q:R`Suma 50 początkowych wyrazów ciągu arytmetycznego o \(a_1=3\) wynosi \(-1075\). Różnica ciągu to:`,o:[R`\(-1\)`,R`\(1\)`,R`\(-2\)`,R`\(-0{,}88\)`],a:0,s:[R`\(S_{50}=\frac{2a_1+49r}{2}\cdot50=25(6+49r)\).`,R`\(25(6+49r)=-1075\Rightarrow6+49r=-43\).`,R`\(49r=-49\Rightarrow r=-1\).`]},
+{q:R`Ciąg \(a_n=5n-2\) określony rekurencyjnie to:`,o:[R`\(a_1=3,\ a_{n+1}=a_n+5\)`,R`\(a_1=-2,\ a_{n+1}=a_n+5\)`,R`\(a_1=3,\ a_{n+1}=a_n+3\)`,R`\(a_1=5,\ a_{n+1}=a_n-2\)`],a:0,s:[R`Pierwszy wyraz: \(a_1=5\cdot1-2=3\).`,R`Różnica: \(a_{n+1}-a_n=5\) (liczba przy \(n\)).`,R`Więc \(a_1=3\), \(a_{n+1}=a_n+5\).`]},
+{q:R`Ciąg \(a_n=2n^2-9n+4\). Prawdą jest, że:`,o:[R`\(a_1=3\)`,R`wszystkie wyrazy są ujemne`,R`\(a_4=0\)`,R`\(a_2=-5\)`],a:2,s:[R`Licz po kolei: \(a_1=2-9+4=-3\), \(a_2=8-18+4=-6\).`,R`\(a_4=2\cdot16-36+4=0\) ✓.`,R`(\(a_5=50-45+4=9>0\), więc nie wszystkie ujemne.)`]},
+{q:R`Na lokatę 5% w skali roku z kapitalizacją roczną wpłacono 20 000 zł. Ile będzie po 2 latach?`,o:[R`22 050 zł`,R`22 000 zł`,R`2 050 zł`,R`21 000 zł`],a:0,s:[R`\(K=20\,000\cdot1{,}05^2\).`,R`\(1{,}05^2=1{,}1025\).`,R`\(20\,000\cdot1{,}1025=22\,050\) zł. (22 000 to procent prosty — bez „procentu od procentu”.)`]},
+{q:R`5000 zł wpłacono na 3 lata, 6% rocznie, kapitalizacja kwartalna. Kapitał końcowy to:`,o:[R`\(5000\cdot1{,}06^3\)`,R`\(5000\cdot1{,}015^{12}\)`,R`\(5000\cdot1{,}06^{12}\)`,R`\(5000\cdot1{,}015^{3}\)`],a:1,s:[R`Kwartał = \(\frac14\) roku → stopa na kwartał: \(\frac{6\%}{4}=1{,}5\%\).`,R`Liczba kapitalizacji: \(4\cdot3=12\).`,R`\(K=5000\cdot1{,}015^{12}\).`]},
+{q:R`Na lokatę 3,6% rocznie z kapitalizacją dzienną (rok bankowy = 360 dni) wpłacono 360 000 zł. Ile wyniosą odsetki po 30 dniach?`,o:[R`około 108 zł`,R`około 1082 zł`,R`około 10 800 zł`,R`około 3600 zł`],a:1,s:[R`Stopa dzienna: \(\frac{3{,}6\%}{360}=0{,}01\%=0{,}0001\).`,R`Po 30 dniach: \(360\,000\cdot1{,}0001^{30}\approx360\,000\cdot1{,}003004\approx361\,082\) zł.`,R`Odsetki \(\approx361\,082-360\,000\approx1082\) zł.`]},
+{q:R`W ciągu geometrycznym \(a_1+a_3=20\) i \(a_2+a_4=60\). Wskaż zdanie <b>prawdziwe</b>.`,o:[R`\(q=2\)`,R`\(a_1=2\)`,R`\(a_3=20\)`,R`\(S_4=60\)`],a:1,s:[R`\(a_2+a_4=q(a_1+a_3)\Rightarrow60=q\cdot20\Rightarrow q=3\).`,R`\(a_1+a_1q^2=20\Rightarrow a_1\cdot10=20\Rightarrow a_1=2\) ✓.`,R`Ciąg: \(2,6,18,54\); \(a_3=18\), \(S_4=80\).`]},
+{q:R`W ciągu arytmetycznym \(a_7=4\). Suma siedmiu początkowych wyrazów o numerach nieparzystych (\(a_1+a_3+\ldots+a_{13}\)) wynosi:`,o:[R`28`,R`56`,R`49`,R`14`],a:0,s:[R`Wyrazy \(a_1,a_3,\ldots,a_{13}\) też tworzą ciąg arytmetyczny (7 wyrazów).`,R`Środkowy z nich to \(a_7\), a w ciągu arytm. suma = liczba wyrazów × wyraz środkowy.`,R`\(7\cdot4=28\). (Albo: \(\frac{a_1+a_{13}}{2}\cdot7\), a \(a_1+a_{13}=2a_7\).)`]},
+{q:R`Suma czterech początkowych wyrazów ciągu \(a_n=\dfrac{3}{2^n}\) wynosi:`,o:[R`\(\frac{45}{16}\)`,R`\(\frac{15}{16}\)`,R`\(3\)`,R`\(\frac{21}{8}\)`],a:0,s:[R`Wyrazy: \(\frac32,\frac34,\frac38,\frac3{16}\).`,R`Wspólny mianownik 16: \(\frac{24+12+6+3}{16}\).`,R`\(=\frac{45}{16}\). (Albo wzór: \(a_1=\frac32,\ q=\frac12\).)`]},
+{q:R`Liczby \(2,\ -6,\ x+1\) są kolejnymi wyrazami ciągu geometrycznego. Zatem:`,o:[R`\(x=17\)`,R`\(x=19\)`,R`\(x=-7\)`,R`\(x=18\)`],a:0,s:[R`\(q=\frac{-6}{2}=-3\).`,R`\(x+1=-6\cdot(-3)=18\).`,R`\(x=17\). (Albo: \((-6)^2=2(x+1)\).)`]},
+{q:R`Liczby \(-2,\ x,\ y,\ \frac14\) tworzą ciąg geometryczny. Odwrotność sumy \(x+y\) wynosi:`,o:[R`\(2\)`,R`\(\frac12\)`,R`\(-2\)`,R`\(-\frac12\)`],a:0,s:[R`\(a_4=a_1q^3\Rightarrow\frac14=-2q^3\Rightarrow q^3=-\frac18\Rightarrow q=-\frac12\).`,R`\(x=-2\cdot\left(-\frac12\right)=1\), \(y=1\cdot\left(-\frac12\right)=-\frac12\).`,R`\(x+y=\frac12\), odwrotność: \(2\).`]},
+{q:R`Który ciąg <b>nie</b> jest geometryczny?`,o:[R`\(3,6,12\)`,R`\(2,-4,8\)`,R`\(1,3,6\)`,R`\(\sqrt3,3,3\sqrt3\)`],a:2,s:[R`Sprawdź ilorazy kolejnych wyrazów — muszą być równe.`,R`C: \(\frac31=3\), ale \(\frac63=2\) ✗.`]},
+{q:R`Pierwszy wyraz ciągu \(a_n=3\cdot(-2)^n\) to:`,o:[R`\(-6\)`,R`\(3\)`,R`\(6\)`,R`\(-3\)`],a:0,s:[R`Wstaw \(n=1\): \(3\cdot(-2)^1=-6\). (Uwaga: wykładnik to \(n\), nie \(n-1\).)`]},
+{q:R`Siódmy wyraz ciągu geometrycznego \(2,\ -6,\ 18,\ldots\) to:`,o:[R`\(1458\)`,R`\(-1458\)`,R`\(4374\)`,R`\(-4374\)`],a:0,s:[R`\(a_1=2\), \(q=-3\).`,R`\(a_7=2\cdot(-3)^6\). Parzysta potęga → wynik dodatni: \((-3)^6=729\).`,R`\(2\cdot729=1458\).`]},
+{q:R`Setny wyraz ciągu geometrycznego o \(a_1=5\) i \(q=-1\) to:`,o:[R`\(5\)`,R`\(-5\)`,R`\(5^{100}\)`,R`\((-5)^{99}\)`],a:1,s:[R`\(a_{100}=5\cdot(-1)^{99}\).`,R`Nieparzysta potęga \(-1\) daje \(-1\): \(a_{100}=-5\). (Ciąg: 5, −5, 5, −5… — parzyste miejsca to −5.)`]},
+{q:R`Ciąg geometryczny ma \(a_2=6\) i \(a_5=-48\). Jego wzór ogólny to:`,o:[R`\(a_n=-3\cdot(-2)^{n-1}\)`,R`\(a_n=3\cdot(-2)^{n-1}\)`,R`\(a_n=-3\cdot2^{n-1}\)`,R`\(a_n=-3\cdot(-2)^{n}\)`],a:0,s:[R`\(a_5=a_2\cdot q^3\Rightarrow-48=6q^3\Rightarrow q^3=-8\Rightarrow q=-2\).`,R`\(a_1=\frac{a_2}{q}=\frac{6}{-2}=-3\).`,R`\(a_n=-3\cdot(-2)^{n-1}\). Sprawdź: \(a_2=-3\cdot(-2)=6\) ✓.`]},
+{q:R`Który ciąg <b>nie</b> jest arytmetyczny?`,o:[R`\(a_n=2n+5\)`,R`\(b_n=7\)`,R`\(c_n=\dfrac{n^2+5n+6}{n+2}\)`,R`\(d_1=1,\ d_{n+1}=d_n+2n\)`],a:3,s:[R`A: różnica 2 ✓. B: stały, \(r=0\) ✓.`,R`C: \(n^2+5n+6=(n+2)(n+3)\), więc \(c_n=n+3\) ✓ arytmetyczny.`,R`D: dodajemy \(2n\), czyli coraz więcej (2, 4, 6…) — różnica nie jest stała ✗.`]},
+{q:R`Ciąg arytmetyczny ma \(a_1=\frac12\) i \(r=0{,}02\). Wyraz \(a_{41}\) to:`,o:[R`\(1{,}3\)`,R`\(1{,}32\)`,R`\(0{,}82\)`,R`\(1{,}28\)`],a:0,s:[R`\(a_{41}=a_1+40r=0{,}5+40\cdot0{,}02\).`,R`\(=0{,}5+0{,}8=1{,}3\).`]},
+{q:R`Różnica ciągu arytmetycznego \(a_n=-4n+9\) to:`,o:[R`\(-4\)`,R`\(9\)`,R`\(4\)`,R`\(5\)`],a:0,s:[R`W ciągu \(a_n=r\cdot n+b\) różnica to liczba przy \(n\).`,R`\(r=-4\). (Sprawdź: \(a_1=5,\ a_2=1\).)`]},
+{q:R`Liczby \(5,\ x-1,\ y+3,\ -4\) są kolejnymi wyrazami ciągu arytmetycznego. Liczba \(x^y\) to:`,o:[R`\(\frac1{81}\)`,R`\(-81\)`,R`\(81\)`,R`\(-\frac1{81}\)`],a:0,s:[R`\(a_4=a_1+3r\Rightarrow-4=5+3r\Rightarrow r=-3\).`,R`\(x-1=5-3=2\Rightarrow x=3\); \(\ y+3=2-3=-1\Rightarrow y=-4\).`,R`\(x^y=3^{-4}=\frac1{81}\).`]},
+{q:R`Ciąg \(a_n=(-1)^n\cdot(2n+1)\). Czwarty wyraz to:`,o:[R`\(9\)`,R`\(-9\)`,R`\(7\)`,R`\(-7\)`],a:0,s:[R`\(a_4=(-1)^4\cdot(2\cdot4+1)=1\cdot9=9\).`]},
+{q:R`Ciąg: \(a_1=-2,\ a_{n+1}=a_n+4\). Oblicz \(a_5\).`,o:[R`\(14\)`,R`\(18\)`,R`\(10\)`,R`\(6\)`],a:0,s:[R`Licz krok po kroku: \(a_2=2,\ a_3=6,\ a_4=10,\ a_5=14\).`]},
+{q:R`Ciąg: \(a_1=30,\ a_{n+1}=a_n-5\). Który wyraz jest równy 0?`,o:[R`\(a_7\)`,R`\(a_6\)`,R`\(a_5\)`,R`\(a_8\)`],a:0,s:[R`To ciąg arytmetyczny: \(a_n=30+(n-1)(-5)\).`,R`\(30-5(n-1)=0\Rightarrow n-1=6\Rightarrow n=7\).`]},
+{q:R`\(a_n\) to cyfra na \(n\)-tym miejscu po przecinku liczby \(0{,}(357)\). Wyraz \(a_{13}\) to:`,o:[R`3`,R`5`,R`7`,R`0`],a:0,s:[R`Okres ma 3 cyfry: 3, 5, 7, 3, 5, 7…`,R`\(13=3\cdot4+1\) — reszta 1, czyli pierwsza cyfra okresu: 3.`]},
+{q:R`Wyrazy ciągu to kwadraty kolejnych liczb parzystych \(2,4,6,\ldots\) pomniejszone o 3. Ile wynosi \(a_6-a_5\)?`,o:[R`44`,R`4`,R`20`,R`36`],a:0,s:[R`\(a_n=(2n)^2-3\).`,R`\(a_6=144-3=141\), \(a_5=100-3=97\).`,R`\(141-97=44\).`]},
+{q:R`Wyrazami ciągu są kolejne liczby naturalne dające przy dzieleniu przez 5 resztę 2; \(a_1=2\). Wtedy:`,o:[R`\(a_{10}=47\)`,R`\(a_{10}=52\)`,R`\(a_{10}=50\)`,R`\(a_{10}=12\)`],a:0,s:[R`Ciąg: 2, 7, 12, 17… — arytmetyczny, \(r=5\).`,R`\(a_{10}=2+9\cdot5=47\).`]},
+{q:R`Ile wyrazów ciągu \(a_n=(n^2-9)(2n-8)\) jest równych 0?`,o:[R`jeden`,R`dwa`,R`trzy`,R`cztery`],a:1,s:[R`Iloczyn = 0, gdy któryś czynnik = 0: \(n^2=9\) lub \(2n=8\).`,R`\(n=3\) lub \(n=-3\) lub \(n=4\).`,R`\(n\) musi być naturalne dodatnie, więc \(-3\) odpada. Zostają \(n=3,\ n=4\): dwa wyrazy.`]},
+{q:R`Wzór ciągu, którego początkowe wyrazy to \(1,\ -4,\ 9,\ -16\):`,o:[R`\(a_n=(-1)^n\cdot n^2\)`,R`\(a_n=(-1)^{n+1}\cdot n^2\)`,R`\(a_n=(-1)^n(n+1)^2\)`,R`\(a_n=(-1)^{n-1}(n-1)^2\)`],a:1,s:[R`Wartości bez znaku: \(1,4,9,16=n^2\).`,R`Znak: \(+,-,+,-\) — dla \(n=1\) musi być plus: \((-1)^{1+1}=1\) ✓.`]},
+{q:R`Dla ciągu \(a_n=n^2+2n-1\) wyraz \(a_{n+1}\) to:`,o:[R`\(n^2+4n+2\)`,R`\(n^2+2n\)`,R`\(n^2+2n+1\)`,R`\(n^2+4n+3\)`],a:0,s:[R`Wstaw \(n+1\) za każde \(n\): \((n+1)^2+2(n+1)-1\).`,R`\(=n^2+2n+1+2n+2-1=n^2+4n+2\).`]},
+{q:R`Wskaż ciąg malejący.`,o:[R`\(a_n=5-3n\)`,R`\(b_n=n^2-4n\)`,R`\(c_n=(-1)^n\cdot n\)`,R`\(d_n=-\frac2n\)`],a:0,s:[R`A: \(a_{n+1}-a_n=-3<0\) → malejący ✓.`,R`B: \(-3,-4,-3,0\) — spada, potem rośnie. C: skacze znakiem. D: \(-2,-1,-\frac23\) — rośnie.`]}
+]};
+
+TOP.bryly={name:'Graniastosłupy i ostrosłupy',short:'Bryły',c:'#b5338a',
+desc:'Położenie prostych i płaszczyzn, przekątne, kąty, objętości i liczenie krawędzi.',
+theory:()=>[
+{h:'1. Proste i płaszczyzny w przestrzeni',b:R`<ul><li>Dwie proste: <b>przecinające się</b>, <b>równoległe</b> albo <b>skośne</b> (nie przecinają się i nie są równoległe — leżą w różnych płaszczyznach).</li>
+<li>Prosta i płaszczyzna: prosta <b>zawarta</b> w płaszczyźnie, <b>równoległa</b> (rozłączna) albo <b>przecina</b> ją w jednym punkcie (szczególny przypadek: prostopadła).</li>
+<li>Dwie płaszczyzny: <b>równoległe</b> albo <b>przecinające się</b> wzdłuż prostej.</li></ul>
+<p><b>Kąt nachylenia prostej do płaszczyzny</b> = kąt między prostą a jej rzutem prostokątnym na tę płaszczyznę.</p>
+<p><b>Kąt dwuścienny</b>: figura z dwóch półpłaszczyzn o wspólnej krawędzi. Jego miarę wyznacza kąt liniowy: z jednego punktu krawędzi prowadzimy w obu ścianach półproste prostopadłe do krawędzi — kąt między nimi.</p>`},
+{h:'2. Graniastosłup',b:R`<p>Dwie przystające podstawy w płaszczyznach równoległych, ściany boczne to równoległoboki. <b>Prosty</b>: krawędzie boczne prostopadłe do podstaw (ściany = prostokąty). <b>Prawidłowy</b>: prosty + podstawa to wielokąt foremny.</p>
+<table><tr><th>n-kątny</th><th>graniastosłup</th><th>ostrosłup</th></tr><tr><td>wierzchołki</td><td>\(2n\)</td><td>\(n+1\)</td></tr><tr><td>krawędzie</td><td>\(3n\)</td><td>\(2n\)</td></tr><tr><td>ściany</td><td>\(n+2\)</td><td>\(n+1\)</td></tr><tr><td>przekątne</td><td>\(n(n-3)\)</td><td>brak</td></tr></table>
+\[V=P_p\cdot H\qquad P_c=2P_p+P_b\]
+<div class="fig"><figure>${svgPrism}<figcaption>Przekątna D: Pitagoras z przekątną podstawy i wysokością.</figcaption></figure></div>
+<p><b>Przekątna</b> łączy wierzchołki, które nie leżą na jednej ścianie: \(D^2=d_p^2+H^2\). Prostopadłościan: \(D=\sqrt{a^2+b^2+c^2}\), sześcian: \(D=a\sqrt3\).</p>`},
+{h:'3. Ostrosłup',b:R`<p>Podstawa to wielokąt, ściany boczne to trójkąty o wspólnym wierzchołku. <b>Prawidłowy</b>: podstawa foremna, spodek wysokości w środku podstawy.</p>
+\[V=\frac13P_p\cdot H\]
+<div class="fig"><figure>${svgPyr}<figcaption>Trójkąt: wysokość H, połowa krawędzi a/2, wysokość ściany h.</figcaption></figure></div>
+<p><b>Czy krawędź boczna może być wysokością?</b> Tak — gdy jest prostopadła do podstawy (wierzchołek leży dokładnie nad wierzchołkiem podstawy). W ostrosłupie prawidłowym nie, bo spodek wysokości jest w środku podstawy.</p>
+<p><b>Czworościan foremny</b> (wszystkie krawędzie \(a\)): \(H=\frac{a\sqrt6}{3}\), \(V=\frac{a^3\sqrt2}{12}\).</p>`},
+{h:'4. Figury, które ciągle wracają',b:R`<ul><li>Kwadrat: przekątna \(a\sqrt2\).</li>
+<li>Trójkąt równoboczny: \(h=\frac{a\sqrt3}2\), \(P=\frac{a^2\sqrt3}4\), promień okręgu opisanego \(R=\frac23h=\frac{a\sqrt3}3\).</li>
+<li>Sześciokąt foremny: 6 trójkątów równobocznych, \(P=\frac{6a^2\sqrt3}{4}\), krótsza przekątna \(a\sqrt3\), dłuższa \(2a\).</li>
+<li>Kąt wewnętrzny n-kąta foremnego: \(\frac{(n-2)\cdot180^\circ}{n}\) — to też kąt między sąsiednimi ścianami bocznymi graniastosłupa prawidłowego.</li></ul>
+<table><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr><tr><td>sin</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac{\sqrt3}2\)</td></tr><tr><td>cos</td><td>\(\frac{\sqrt3}2\)</td><td>\(\frac{\sqrt2}2\)</td><td>\(\frac12\)</td></tr><tr><td>tg</td><td>\(\frac{\sqrt3}3\)</td><td>\(1\)</td><td>\(\sqrt3\)</td></tr></table>
+<div class="tip">Prawie każde zadanie z brył to: <b>znajdź trójkąt prostokątny</b> (wysokość + coś w podstawie) i użyj Pitagorasa albo sin/cos.</div>`}
+],
+tasks:[
+{q:R`W ostrosłupie prawidłowym czworokątnym wszystkie krawędzie są równe, a pole powierzchni bocznej to \(36\sqrt3\). Pole podstawy wynosi:`,o:[R`\(36\)`,R`\(36\sqrt3\)`,R`\(9\)`,R`\(9\sqrt3\)`],a:0,s:[R`Ściany boczne to 4 trójkąty równoboczne o boku \(a\): \(P_b=4\cdot\frac{a^2\sqrt3}{4}=a^2\sqrt3\).`,R`\(a^2\sqrt3=36\sqrt3\Rightarrow a^2=36\).`,R`Podstawa to kwadrat: \(P_p=a^2=36\).`]},
+{q:R`Podstawą ostrosłupa jest prostokąt \(6\times8\), a wysokość jest równa przekątnej podstawy. Objętość wynosi:`,o:[R`\(160\)`,R`\(480\)`,R`\(240\)`,R`\(80\)`],a:0,s:[R`Przekątna podstawy: \(\sqrt{6^2+8^2}=10=H\).`,R`\(V=\frac13\cdot P_p\cdot H=\frac13\cdot48\cdot10\).`,R`\(=160\).`]},
+{q:R`Podstawą graniastosłupa prawidłowego jest ośmiokąt. Kąt między sąsiednimi ścianami bocznymi to:`,o:[R`\(135^\circ\)`,R`\(120^\circ\)`,R`\(140^\circ\)`,R`\(144^\circ\)`],a:0,s:[R`Ten kąt to kąt wewnętrzny ośmiokąta foremnego.`,R`\(\frac{(8-2)\cdot180^\circ}{8}=\frac{1080^\circ}{8}=135^\circ\).`]},
+{q:R`Kąt między krawędzią podstawy a przekątną graniastosłupa prawidłowego czworokątnego (wychodzącą z tego samego wierzchołka) ma \(55^\circ\). Jaki kąt tworzy ta przekątna ze ścianą boczną?`,o:[R`\(35^\circ\)`,R`\(45^\circ\)`,R`\(55^\circ\)`,R`\(25^\circ\)`],a:0,s:[R`Krawędź podstawy \(AB\) jest prostopadła do ściany bocznej \(BCGF\). Więc trójkąt \(ABG\) (z przekątną \(AG\)) ma kąt prosty przy \(B\).`,R`Kąt przekątnej ze ścianą to kąt przy \(G\) w tym trójkącie.`,R`Kąty w trójkącie: \(180^\circ-90^\circ-55^\circ=35^\circ\).`]},
+{q:R`Krawędź podstawy ostrosłupa prawidłowego trójkątnego ma 6, a krawędź boczna 4. Cosinus kąta nachylenia krawędzi bocznej do podstawy to:`,o:[R`\(\frac{\sqrt3}{2}\)`,R`\(\frac{\sqrt3}{4}\)`,R`\(\frac12\)`,R`\(\frac{\sqrt3}{3}\)`],a:0,s:[R`Rzut krawędzi bocznej na podstawę to promień okręgu opisanego na trójkącie: \(R=\frac{a\sqrt3}{3}=\frac{6\sqrt3}{3}=2\sqrt3\).`,R`\(\cos\alpha=\frac{\text{przyległa}}{\text{przeciwprostokątna}}=\frac{R}{4}=\frac{2\sqrt3}{4}\).`,R`\(=\frac{\sqrt3}{2}\).`]},
+{q:R`Każda krawędź ostrosłupa prawidłowego czworokątnego ma długość 6. Objętość to:`,o:[R`\(36\sqrt2\)`,R`\(72\sqrt2\)`,R`\(108\)`,R`\(18\sqrt2\)`],a:0,s:[R`Przekątna podstawy \(6\sqrt2\), połowa: \(3\sqrt2\).`,R`Trójkąt: krawędź boczna 6, połowa przekątnej, wysokość: \(H=\sqrt{36-18}=\sqrt{18}=3\sqrt2\).`,R`\(V=\frac13\cdot36\cdot3\sqrt2=36\sqrt2\).`]},
+{q:R`Objętość czworościanu foremnego wynosi \(18\sqrt2\). Jego krawędź ma długość:`,o:[R`\(6\)`,R`\(3\sqrt2\)`,R`\(2\sqrt3\)`,R`\(6\sqrt2\)`],a:0,s:[R`Wzór: \(V=\frac{a^3\sqrt2}{12}\).`,R`\(\frac{a^3\sqrt2}{12}=18\sqrt2\Rightarrow a^3=216\).`,R`\(a=6\).`]},
+{q:R`Krawędź boczna ostrosłupa prawidłowego czworokątnego ma 8 i tworzy z wysokością kąt \(60^\circ\). Objętość wynosi:`,o:[R`\(128\)`,R`\(384\)`,R`\(64\sqrt3\)`,R`\(128\sqrt3\)`],a:0,s:[R`Trójkąt: przeciwprostokątna 8, przy wierzchołku kąt 60°. \(H=8\cos60^\circ=4\), połowa przekątnej podstawy \(=8\sin60^\circ=4\sqrt3\).`,R`Przekątna podstawy \(8\sqrt3\), więc \(a=\frac{8\sqrt3}{\sqrt2}\), \(P_p=a^2=\frac{192}{2}=96\).`,R`\(V=\frac13\cdot96\cdot4=128\).`]},
+{q:R`W ostrosłupie prawidłowym sześciokątnym obwód podstawy jest równy obwodowi ściany bocznej. Ile razy krawędź boczna jest dłuższa od krawędzi podstawy?`,o:[R`2 razy`,R`2,5 razy`,R`3 razy`,R`5 razy`],a:1,s:[R`Obwód podstawy: \(6a\). Ściana boczna to trójkąt \(a,b,b\): obwód \(a+2b\).`,R`\(6a=a+2b\Rightarrow2b=5a\Rightarrow b=2{,}5a\).`]},
+{q:R`Przekątna sześcianu ma długość 6. Objętość sześcianu to:`,o:[R`\(24\sqrt3\)`,R`\(216\)`,R`\(72\sqrt3\)`,R`\(8\sqrt3\)`],a:0,s:[R`\(D=a\sqrt3=6\Rightarrow a=\frac6{\sqrt3}=2\sqrt3\).`,R`\(V=a^3=(2\sqrt3)^3=8\cdot3\sqrt3\).`,R`\(=24\sqrt3\).`]},
+{q:R`Podstawą graniastosłupa prostego jest kwadrat o polu 8. Przekątna graniastosłupa \(D\) tworzy kąt \(60^\circ\) z przekątną podstawy. Zatem:`,o:[R`\(D=8\)`,R`\(D=4\sqrt2\)`,R`\(D=4\sqrt3\)`,R`\(D=2\)`],a:0,s:[R`\(a^2=8\Rightarrow a=2\sqrt2\), przekątna podstawy \(d=a\sqrt2=4\).`,R`\(\cos60^\circ=\frac{d}{D}\Rightarrow\frac12=\frac4D\).`,R`\(D=8\).`]},
+{q:R`Każda krawędź graniastosłupa prawidłowego sześciokątnego ma 2. Jego krótsza przekątna ma długość:`,o:[R`\(4\)`,R`\(2\sqrt5\)`,R`\(2\sqrt3\)`,R`\(2\sqrt2\)`],a:0,s:[R`Krótsza przekątna sześciokąta: \(a\sqrt3=2\sqrt3\).`,R`\(D=\sqrt{(2\sqrt3)^2+2^2}=\sqrt{12+4}=4\).`]},
+{q:R`Ile przekątnych ma graniastosłup sześciokątny?`,o:[R`18`,R`12`,R`24`,R`9`],a:0,s:[R`Wzór: \(n(n-3)\). Każdy wierzchołek górny łączy się z \(n-3\) dolnymi (nie z własnym i dwoma sąsiednimi — te są na tej samej ścianie).`,R`\(6\cdot3=18\).`]},
+{q:R`Graniastosłup ma 24 krawędzie. Jego podstawą jest:`,o:[R`ośmiokąt`,R`sześciokąt`,R`dwunastokąt`,R`siedmiokąt`],a:0,s:[R`Graniastosłup n-kątny ma \(3n\) krawędzi.`,R`\(3n=24\Rightarrow n=8\).`]},
+{q:R`Ile ścian ma graniastosłup siedmiokątny?`,o:[R`7`,R`8`,R`9`,R`14`],a:2,s:[R`7 ścian bocznych + 2 podstawy = 9.`]},
+{q:R`Obwód podstawy graniastosłupa prostego to 40, wysokość 10, a pole powierzchni całkowitej 600. Pole podstawy to:`,o:[R`100`,R`200`,R`50`,R`80`],a:0,s:[R`Pole boczne = obwód podstawy × wysokość: \(40\cdot10=400\).`,R`\(P_c=2P_p+P_b\Rightarrow600=2P_p+400\).`,R`\(P_p=100\).`]},
+{q:R`Ile krawędzi ma ostrosłup dziesięciokątny?`,o:[R`20`,R`11`,R`30`,R`10`],a:0,s:[R`10 krawędzi podstawy + 10 krawędzi bocznych = \(2n=20\).`]},
+{q:R`Graniastosłup o 10 ścianach ma krawędzi:`,o:[R`16`,R`24`,R`30`,R`20`],a:1,s:[R`\(n+2=10\Rightarrow n=8\).`,R`Krawędzie: \(3n=24\).`]},
+{q:R`Na płaszczyźnie \(\pi\) leżą proste równoległe \(p\) i \(q\) odległe o 16 cm. Punkt \(S\) poza płaszczyzną jest odległy o 10 cm od każdej z prostych. Odległość \(S\) od płaszczyzny to:`,o:[R`6 cm`,R`8 cm`,R`10 cm`,R`12 cm`],a:0,s:[R`Punkt jest równo odległy od obu prostych, więc jego rzut leży dokładnie pośrodku — 8 cm od każdej.`,R`Trójkąt prostokątny: przeciwprostokątna 10, przyprostokątna 8.`,R`\(h=\sqrt{100-64}=6\) cm.`]},
+{q:R`Płaszczyzny równoległe \(\pi_1,\pi_2\) są odległe o 12 cm. \(A\in\pi_1\), \(B\in\pi_2\), \(|AB|=13\) cm. Rzut odcinka \(AB\) na \(\pi_1\) ma długość:`,o:[R`5 cm`,R`12 cm`,R`13 cm`,R`1 cm`],a:0,s:[R`Odcinek, jego rzut i odległość płaszczyzn tworzą trójkąt prostokątny.`,R`\(\sqrt{13^2-12^2}=\sqrt{25}=5\) cm.`]},
+{q:R`Przekątna prostopadłościanu o wymiarach \(2\times3\times6\) ma długość:`,o:[R`7`,R`11`,R`\(\sqrt{13}\)`,R`\(\sqrt{45}\)`],a:0,s:[R`\(D=\sqrt{2^2+3^2+6^2}=\sqrt{4+9+36}=\sqrt{49}=7\).`]},
+{q:R`Graniastosłup prawidłowy trójkątny ma krawędź podstawy 4 i wysokość 5. Jego objętość to:`,o:[R`\(20\sqrt3\)`,R`\(80\)`,R`\(40\sqrt3\)`,R`\(\frac{20\sqrt3}{3}\)`],a:0,s:[R`\(P_p=\frac{4^2\sqrt3}{4}=4\sqrt3\).`,R`\(V=P_p\cdot H=4\sqrt3\cdot5=20\sqrt3\). (Wersja z \(\frac13\) to ostrosłup!)`]},
+{q:R`Ostrosłup prawidłowy czworokątny ma krawędź podstawy 6, a wysokość ściany bocznej 5. Objętość to:`,o:[R`48`,R`60`,R`144`,R`36`],a:0,s:[R`Trójkąt: wysokość ściany (5), połowa krawędzi (3), wysokość ostrosłupa \(H\).`,R`\(H=\sqrt{25-9}=4\).`,R`\(V=\frac13\cdot36\cdot4=48\).`]}
+]};
+
+/* ============ PYTANIA USTNE ============ */
+const ORAL=[
+{t:'log',q:'Podaj definicję potęgi o wykładniku rzeczywistym.',a:R`<p>Dla \(a>0\) i liczby rzeczywistej \(x\) potęgę \(a^x\) określamy jako granicę ciągu potęg \(a^{w_n}\), gdzie \(w_n\) to liczby wymierne dążące do \(x\). Dla wykładnika wymiernego: \(a^{\frac mn}=\sqrt[n]{a^m}\).</p><p>Działania: \(a^x a^y=a^{x+y}\), \(\frac{a^x}{a^y}=a^{x-y}\), \((a^x)^y=a^{xy}\), \(a^{-x}=\frac1{a^x}\), \(a^0=1\).</p><p>Przykład: \(2^{\sqrt2}\) przybliżamy przez \(2^{1,4},\ 2^{1,41},\ 2^{1,414}\ldots\)</p>`},
+{t:'log',q:'Co to jest funkcja wykładnicza? (definicja, dziedzina, własności)',a:R`<p>\(f(x)=a^x\), gdzie \(a>0,\ a\ne1\).</p><ul><li>dziedzina \(\mathbb R\), zbiór wartości \((0;\infty)\)</li><li>brak miejsc zerowych, wykres przechodzi przez \((0,1)\)</li><li>asymptota pozioma \(y=0\)</li><li>\(a>1\) — rosnąca, \(0<a<1\) — malejąca; różnowartościowa</li></ul>`},
+{t:'log',q:'Podaj definicję logarytmu. Co to jest logarytm dziesiętny?',a:R`<p>\(\log_a b=c\iff a^c=b\), przy \(a>0,\ a\ne1,\ b>0\). Logarytm to wykładnik potęgi, do której trzeba podnieść podstawę, żeby otrzymać liczbę.</p><p>Logarytm dziesiętny ma podstawę 10, zapisujemy \(\log b\). Np. \(\log100=2\), \(\log0{,}1=-1\).</p>`},
+{t:'log',q:'Jak obliczamy logarytm iloczynu, ilorazu i potęgi?',a:R`<ul><li>\(\log_a(xy)=\log_a x+\log_a y\)</li><li>\(\log_a\frac xy=\log_a x-\log_a y\)</li><li>\(\log_a x^k=k\log_a x\)</li></ul><p>Przykład: \(\log_2 24-\log_2 3=\log_2 8=3\); \(\log_3 81=\log_3 3^4=4\).</p>`},
+{t:'log',q:'Co to jest funkcja logarytmiczna? (definicja, dziedzina, własności)',a:R`<p>\(f(x)=\log_a x\), \(a>0,\ a\ne1\).</p><ul><li>dziedzina \((0;\infty)\), zbiór wartości \(\mathbb R\)</li><li>miejsce zerowe \(x=1\), asymptota pionowa \(x=0\)</li><li>\(a>1\) rosnąca, \(0<a<1\) malejąca</li><li>wykres jest symetryczny do wykresu \(a^x\) względem prostej \(y=x\)</li></ul>`},
+{t:'geo',q:'Jak obliczamy odległość między punktami w układzie współrzędnych?',a:R`\[|AB|=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}\]<p>To twierdzenie Pitagorasa. Przykład: \(A(1,2),\ B(4,6)\): \(\sqrt{9+16}=5\).</p>`},
+{t:'geo',q:'W jaki sposób wyznaczamy środek odcinka?',a:R`\[S=\left(\frac{x_A+x_B}{2},\ \frac{y_A+y_B}{2}\right)\]<p>Średnia współrzędnych. Przykład: \(A(-2,5),\ B(4,1)\Rightarrow S(1,3)\).</p>`},
+{t:'geo',q:'Jak mogą być położone dwa okręgi względem siebie i prosta względem okręgu?',a:R`<p>\(d\) — odległość środków:</p><ul><li>\(d>r_1+r_2\): rozłączne zewnętrznie (0 pkt)</li><li>\(d=r_1+r_2\): styczne zewnętrznie (1)</li><li>\(|r_1-r_2|<d<r_1+r_2\): przecinające się (2)</li><li>\(d=|r_1-r_2|\): styczne wewnętrznie (1)</li><li>\(d<|r_1-r_2|\): rozłączne wewnętrznie (0); \(d=0\) — współśrodkowe</li></ul><p>Prosta (d — odległość środka od prostej): \(d>r\) rozłączna, \(d=r\) styczna, \(d<r\) sieczna.</p>`},
+{t:'geo',q:'Co to jest symetria osiowa i środkowa?',a:R`<p><b>Osiowa</b> względem prostej \(k\): przekształcenie, w którym punkt \(A\) przechodzi na \(A'\) tak, że \(k\) jest symetralną odcinka \(AA'\); punkty prostej \(k\) przechodzą na siebie. Względem OX: \((x,y)\to(x,-y)\), względem OY: \((x,y)\to(-x,y)\).</p><p><b>Środkowa</b> względem punktu \(S\): \(A\) przechodzi na \(A'\) tak, że \(S\) jest środkiem \(AA'\). Względem \((0,0)\): \((x,y)\to(-x,-y)\).</p>`},
+{t:'ciagi',q:'Podaj definicję ciągu.',a:R`<p>Ciąg liczbowy to funkcja określona na zbiorze liczb naturalnych dodatnich \(\mathbb N_+\) (ciąg nieskończony) lub na zbiorze \(\{1,2,\ldots,k\}\) (ciąg skończony). Wartość dla \(n\) to \(n\)-ty wyraz \(a_n\).</p>`},
+{t:'ciagi',q:'W jaki sposób można określić ciąg?',a:R`<ul><li>wzorem ogólnym, np. \(a_n=2n+1\)</li><li>rekurencyjnie, np. \(a_1=3,\ a_{n+1}=a_n+2\)</li><li>opisem słownym, np. „kolejne liczby nieparzyste większe od 1”</li><li>wypisaniem wyrazów, tabelką lub wykresem</li></ul>`},
+{t:'ciagi',q:'Co to znaczy, że ciąg jest monotoniczny?',a:R`<p>Że jest rosnący (\(a_{n+1}>a_n\)), malejący (\(a_{n+1}<a_n\)), stały, niemalejący lub nierosnący — dla wszystkich \(n\). Badamy znak różnicy \(a_{n+1}-a_n\).</p><p>Przykład: \(a_n=5-3n\): \(a_{n+1}-a_n=-3<0\) → malejący.</p>`},
+{t:'ciagi',q:'Co to jest ciąg arytmetyczny? (definicja, przykład, wzór ogólny)',a:R`<p>Ciąg, w którym różnica między kolejnymi wyrazami jest stała: \(a_{n+1}-a_n=r\).</p><p>Przykład: \(2,5,8,11,\ldots\) (\(r=3\)).</p>\[a_n=a_1+(n-1)r\]`},
+{t:'ciagi',q:'Co to jest ciąg geometryczny? (definicja, przykład, wzór ogólny)',a:R`<p>Ciąg, w którym każdy wyraz (od drugiego) powstaje przez pomnożenie poprzedniego przez stałą \(q\): \(a_{n+1}=a_n\cdot q\).</p><p>Przykład: \(3,6,12,24,\ldots\) (\(q=2\)).</p>\[a_n=a_1\cdot q^{n-1}\]`},
+{t:'ciagi',q:'Jak wyznaczyć sumę początkowych wyrazów ciągu arytmetycznego i geometrycznego?',a:R`<p>Arytmetyczny:</p>\[S_n=\frac{a_1+a_n}{2}\cdot n=\frac{2a_1+(n-1)r}{2}\cdot n\]<p>Geometryczny:</p>\[S_n=a_1\frac{1-q^n}{1-q}\ (q\ne1),\qquad S_n=na_1\ (q=1)\]`},
+{t:'ciagi',q:'Jak obliczamy procent składany i jak go wykorzystać w praktyce?',a:R`<p>Odsetki są doliczane do kapitału i w kolejnym okresie same procentują.</p>\[K_n=K_0\left(1+\frac p{100}\right)^n,\qquad K=K_0\left(1+\frac p{100k}\right)^{k\cdot n}\]<p>(\(k\) — liczba kapitalizacji w roku). Kolejne kwoty tworzą ciąg geometryczny o \(q=1+\frac p{100}\). Zastosowania: lokaty, kredyty, inflacja, wzrost populacji. Przykład: 1000 zł, 5%, 2 lata → 1102,50 zł.</p>`},
+{t:'bryly',q:'Jak mogą być położone proste i płaszczyzna w przestrzeni?',a:R`<ul><li>Dwie proste: przecinające się, równoległe lub skośne.</li><li>Prosta i płaszczyzna: prosta zawarta w płaszczyźnie, równoległa do niej (rozłączna) lub przecinająca ją w jednym punkcie (np. prostopadła).</li><li>Dwie płaszczyzny: równoległe lub przecinające się wzdłuż prostej.</li></ul>`},
+{t:'bryly',q:'Co to jest graniastosłup?',a:R`<p>Wielościan, który ma dwie przystające podstawy (wielokąty) leżące w płaszczyznach równoległych, a ściany boczne są równoległobokami. Prosty — krawędzie boczne prostopadłe do podstaw; prawidłowy — prosty o podstawie będącej wielokątem foremnym. n-kątny ma \(2n\) wierzchołków, \(3n\) krawędzi, \(n+2\) ściany.</p>`},
+{t:'bryly',q:'Jak wyznaczyć przekątną graniastosłupa?',a:R`<p>Przekątna łączy dwa wierzchołki nienależące do jednej ściany. Z twierdzenia Pitagorasa: \(D^2=d_p^2+H^2\), gdzie \(d_p\) to przekątna podstawy.</p><p>Prostopadłościan: \(D=\sqrt{a^2+b^2+c^2}\); sześcian: \(D=a\sqrt3\).</p>`},
+{t:'bryly',q:'Jak obliczamy objętość graniastosłupa?',a:R`\[V=P_p\cdot H\]<p>pole podstawy razy wysokość. Np. prostopadłościan \(2\times3\times4\): \(V=24\).</p>`},
+{t:'bryly',q:'Co to jest ostrosłup?',a:R`<p>Wielościan, którego podstawą jest wielokąt, a ściany boczne to trójkąty o wspólnym wierzchołku (wierzchołku ostrosłupa). Prawidłowy — podstawa jest wielokątem foremnym, a spodek wysokości to środek podstawy. n-kątny: \(n+1\) wierzchołków, \(2n\) krawędzi, \(n+1\) ścian.</p>`},
+{t:'bryly',q:'Czy krawędź boczna może być wysokością ostrosłupa? Uzasadnij.',a:R`<p><b>Tak.</b> Wysokość to odcinek prostopadły do płaszczyzny podstawy, poprowadzony z wierzchołka ostrosłupa. Jeżeli któraś krawędź boczna jest prostopadła do podstawy (wierzchołek leży dokładnie nad wierzchołkiem podstawy), to ona jest wysokością. Np. ostrosłup, którego jedna ściana boczna jest prostopadła do podstawy i ma kąt prosty przy podstawie.</p><p>W ostrosłupie prawidłowym to niemożliwe — spodek wysokości jest w środku podstawy.</p>`},
+{t:'bryly',q:'Jak wyznaczamy objętość ostrosłupa?',a:R`\[V=\frac13P_p\cdot H\]<p>Trzy razy mniej niż graniastosłup o tej samej podstawie i wysokości.</p>`},
+{t:'bryly',q:'Co to jest kąt dwuścienny?',a:R`<p>Figura złożona z dwóch półpłaszczyzn o wspólnej krawędzi (prostej) wraz z częścią przestrzeni ograniczoną nimi. Miarą kąta dwuściennego jest miara kąta liniowego: z dowolnego punktu krawędzi prowadzimy w obu ścianach półproste prostopadłe do krawędzi i mierzymy kąt między nimi. Przykład: kąt między ścianą boczną a podstawą ostrosłupa.</p>`},
+{t:'ciagi',q:'Oblicz sumę wszystkich liczb naturalnych, których zaokrąglenie do pełnych setek jest równe 800.',a:R`<p>To liczby od 750 do 849 (750 zaokrąglamy w górę, 850 już do 900).</p><p>Ilość: \(849-750+1=100\).</p>\[S=\frac{750+849}{2}\cdot100=1599\cdot50=79\,950\]`},
+{t:'ciagi',q:'Oblicz sumę wszystkich liczb naturalnych dwucyfrowych podzielnych przez 4 lub 7.',a:R`<ul><li>Przez 4: \(12,16,\ldots,96\) — \(\frac{96-12}{4}+1=22\) liczby, \(S=\frac{12+96}2\cdot22=1188\).</li><li>Przez 7: \(14,21,\ldots,98\) — 13 liczb, \(S=\frac{14+98}2\cdot13=728\).</li><li>Przez 28 (liczone dwa razy): \(28+56+84=168\).</li></ul><p>Wynik: \(1188+728-168=1748\).</p>`},
+{t:'ciagi',q:'Oblicz sumę wszystkich liczb całkowitych zawartych między −87 a 19.',a:R`<p>Liczby od \(-86\) do \(18\) (bez końców). Ilość: \(18-(-86)+1=105\).</p>\[S=\frac{-86+18}{2}\cdot105=-34\cdot105=-3570\]<p>Szybki sposób: liczby od −18 do 18 sumują się do 0, zostaje \(-19-20-\ldots-86\). (Gdyby liczyć z końcami −87 i 19: \(-3638\).)</p>`},
+{t:'ciagi',q:'Oblicz sumę 3 + 10 + 17 + … + 346 (kolejne wyrazy ciągu arytmetycznego).',a:R`<p>\(a_1=3,\ r=7\). Ile wyrazów: \(3+(n-1)\cdot7=346\Rightarrow n-1=49\Rightarrow n=50\).</p>\[S_{50}=\frac{3+346}{2}\cdot50=349\cdot25=8725\]`},
+{t:'ciagi',q:'Oblicz sumę dwudziestu pięciu kolejnych liczb nieparzystych, z których najmniejsza to 67.',a:R`<p>\(a_1=67,\ r=2,\ n=25\): \(a_{25}=67+24\cdot2=115\).</p>\[S=\frac{67+115}{2}\cdot25=91\cdot25=2275\]`},
+{t:'ciagi',q:'Czy istnieje ciąg, który jest jednocześnie arytmetyczny i geometryczny?',a:R`<p><b>Tak</b> — każdy ciąg stały o wyrazach różnych od zera, np. \(5,5,5,\ldots\). Jest arytmetyczny (\(r=0\)) i geometryczny (\(q=1\)).</p><p>Uzasadnienie: z \(b=\frac{a+c}2\) i \(b^2=ac\) wychodzi \((a-c)^2=0\), czyli \(a=c=b\).</p>`}
+];
+
+/* ============ GENERATORY ZADAŃ LICZBOWYCH ============ */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sgn=n=>n<0?`- ${-n}`:`+ ${n}`;
+const sq=(v,n)=>n===0?`${v}^2`:`(${v} ${sgn(-n)})^2`;
+const frac=(p,q)=>{const g=(a,b)=>b?g(b,a%b):Math.abs(a);if(q<0){p=-p;q=-q}const d=g(p,q)||1;p/=d;q/=d;return q===1?`${p}`:`${p<0?'-':''}\\frac{${Math.abs(p)}}{${q}}`};
+const pl=n=>String(n).replace('.',',');
+const GEN={
+log:[
+{n:'Oblicz logarytm',f(){const a=pick([2,3,5,10]);const k=pick([-3,-2,-1,0,1,2,3,4,0.5,-0.5,1.5]);
+ let b;if(Number.isInteger(k))b=k>=0?`${a**k}`:`\\frac{1}{${a**-k}}`;else b=k===0.5?`\\sqrt{${a}}`:k===-0.5?`\\frac{1}{\\sqrt{${a}}}`:`${a}\\sqrt{${a}}`;
+ const base=a===10?'\\log':`\\log_{${a}}`;
+ return{q:`Oblicz \\(${base} ${b}\\).`,f:[{l:'wynik',v:k}],s:[`Pytanie brzmi: do jakiej potęgi podnieść \\(${a}\\), żeby dostać \\(${b}\\)?`,`Zapisz \\(${b}\\) jako potęgę \\(${a}\\): \\(${b}=${a}^{${Number.isInteger(k)?k:frac(k*2,2)}}\\).`,`Więc wynik to \\(${Number.isInteger(k)?k:frac(k*2,2)}\\).`]}}},
+{n:'Wzory na logarytmy',f(){const t=pick([[6,4,9,'+',2],[10,4,25,'+',2],[10,2,50,'+',2],[10,8,125,'+',3],[2,12,3,'-',2],[3,54,2,'-',3],[5,50,2,'-',2],[2,24,3,'-',3],[3,6,'\\frac32','+',2],[2,40,5,'-',3],[10,500,5,'-',2],[4,8,2,'+',2]]);
+ const[a,x,y,op,r]=t;const base=a===10?'\\log':`\\log_{${a}}`;
+ return{q:`Oblicz \\(${base} ${x} ${op} ${base} ${y}\\).`,f:[{l:'wynik',v:r}],s:[op==='+'?`Suma logarytmów = logarytm iloczynu: \\(${base}(${x}\\cdot ${y})\\).`:`Różnica logarytmów = logarytm ilorazu: \\(${base}\\frac{${x}}{${y}}\\).`,`Wnętrze to \\(${a**r}=${a}^{${r}}\\).`,`Wynik: \\(${r}\\).`]}}},
+{n:'Równanie wykładnicze',f(){const a=pick([2,3,5]),p=pick([1,1,2]),q=ri(-2,2),m=ri(-2,a===5?3:4);
+ const rhs=m>=0?`${a**m}`:`\\frac{1}{${a**-m}}`;const ex=(p===1?'x':'2x')+(q?` ${sgn(q)}`:'');
+ return{q:`Rozwiąż równanie \\(${a}^{${ex}}=${rhs}\\).`,f:[{l:'x =',v:(m-q)/p}],s:[`Zapisz prawą stronę jako potęgę \\(${a}\\): \\(${rhs}=${a}^{${m}}\\).`,`Te same podstawy → porównaj wykładniki: \\(${ex}=${m}\\).`,`\\(x=${frac(m-q,p)}\\).`]}}},
+{n:'Działania na potęgach',f(){const m=ri(1,4),n=ri(1,3),p=ri(1,6);
+ return{q:`Zapisz w postaci \\(2^x\\): \\(\\dfrac{4^{${m}}\\cdot 8^{${n}}}{2^{${p}}}\\). Podaj \\(x\\).`,f:[{l:'x =',v:2*m+3*n-p}],s:[`\\(4=2^2,\\ 8=2^3\\), więc \\(4^{${m}}=2^{${2*m}}\\), \\(8^{${n}}=2^{${3*n}}\\).`,`Mnożenie → dodajemy wykładniki, dzielenie → odejmujemy: \\(${2*m}+${3*n}-${p}\\).`,`\\(x=${2*m+3*n-p}\\).`]}}}
+],
+geo:[
+{n:'Odległość punktów',f(){const[dx,dy]=pick([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5],[0,7],[9,12]]);const x=ri(-6,6),y=ri(-6,6),sx=pick([1,-1]),sy=pick([1,-1]);const B=[x+sx*dx,y+sy*dy];
+ return{q:`Oblicz długość odcinka \\(AB\\): \\(A(${x},\\ ${y})\\), \\(B(${B[0]},\\ ${B[1]})\\).`,f:[{l:'|AB| =',v:Math.hypot(dx,dy)}],s:[`Różnice: \\(x_B-x_A=${B[0]-x}\\), \\(y_B-y_A=${B[1]-y}\\).`,`\\(|AB|=\\sqrt{(${B[0]-x})^2+(${B[1]-y})^2}=\\sqrt{${dx*dx}+${dy*dy}}=\\sqrt{${dx*dx+dy*dy}}\\).`,`\\(|AB|=${Math.hypot(dx,dy)}\\).`]}}},
+{n:'Środek odcinka',f(){const A=[ri(-8,8),ri(-8,8)],B=[ri(-8,8),ri(-8,8)];
+ return{q:`Wyznacz środek odcinka \\(AB\\): \\(A(${A[0]},\\ ${A[1]})\\), \\(B(${B[0]},\\ ${B[1]})\\).`,f:[{l:'x środka',v:(A[0]+B[0])/2},{l:'y środka',v:(A[1]+B[1])/2}],s:[`\\(x_S=\\frac{${A[0]}+(${B[0]})}{2}=${pl((A[0]+B[0])/2)}\\).`,`\\(y_S=\\frac{${A[1]}+(${B[1]})}{2}=${pl((A[1]+B[1])/2)}\\).`]}}},
+{n:'Koniec odcinka',f(){const A=[ri(-6,6),ri(-6,6)],S=[ri(-6,6),ri(-6,6)];
+ return{q:`Środkiem odcinka \\(AB\\) jest \\(S(${S[0]},\\ ${S[1]})\\), a \\(A(${A[0]},\\ ${A[1]})\\). Wyznacz \\(B\\).`,f:[{l:'x punktu B',v:2*S[0]-A[0]},{l:'y punktu B',v:2*S[1]-A[1]}],s:[`\\(B=(2x_S-x_A,\\ 2y_S-y_A)\\).`,`\\(x_B=2\\cdot(${S[0]})-(${A[0]})=${2*S[0]-A[0]}\\), \\(y_B=2\\cdot(${S[1]})-(${A[1]})=${2*S[1]-A[1]}\\).`]}}},
+{n:'Symetrie',f(){const P=[ri(-7,7),ri(-7,7)];const t=pick(['OX','OY','O','Q']);const Q=[ri(-4,4),ri(-4,4)];
+ const r=t==='OX'?[P[0],-P[1]]:t==='OY'?[-P[0],P[1]]:t==='O'?[-P[0],-P[1]]:[2*Q[0]-P[0],2*Q[1]-P[1]];
+ const name=t==='OX'?'osi \\(OX\\)':t==='OY'?'osi \\(OY\\)':t==='O'?'początku układu \\((0,0)\\)':`punktu \\(Q(${Q[0]},\\ ${Q[1]})\\)`;
+ const rule=t==='OX'?'Względem OX zmieniamy znak y: \\((x,y)\\to(x,-y)\\).':t==='OY'?'Względem OY zmieniamy znak x: \\((x,y)\\to(-x,y)\\).':t==='O'?'Względem (0,0) zmieniamy oba znaki.':'Q jest środkiem odcinka PP\', więc \\(P\'=(2x_Q-x_P,\\ 2y_Q-y_P)\\).';
+ return{q:`Wyznacz punkt symetryczny do \\(P(${P[0]},\\ ${P[1]})\\) względem ${name}.`,f:[{l:"x punktu P'",v:r[0]},{l:"y punktu P'",v:r[1]}],s:[rule,`\\(P'(${r[0]},\\ ${r[1]})\\).`]}}},
+{n:'Okrąg: środek i promień',f(){const a=ri(-6,6),b=ri(-6,6),r=ri(1,6);
+ return{q:`Podaj środek i promień okręgu \\(${sq('x',a)}+${sq('y',b)}=${r*r}\\).`,f:[{l:'x środka',v:a},{l:'y środka',v:b},{l:'r =',v:r}],s:[`Wzór \\((x-a)^2+(y-b)^2=r^2\\) — w nawiasie jest MINUS współrzędna.`,`${a?`\\(${sq('x',a)}\\) → \\(a=${a}\\)`:'\\(x^2\\) → \\(a=0\\)'}; ${b?`\\(${sq('y',b)}\\) → \\(b=${b}\\)`:'\\(y^2\\) → \\(b=0\\)'}.`,`\\(r=\\sqrt{${r*r}}=${r}\\). Środek \\((${a},\\ ${b})\\).`]}}},
+{n:'Dwa okręgi',f(){const[dx,dy]=pick([[3,4],[6,8],[5,12],[0,5],[8,6]]);const d=Math.hypot(dx,dy);const c=pick(['out','tz','cut','tw','in']);
+ let r1,r2;if(c==='out'){r1=ri(1,Math.floor(d/2)-1)||1;r2=Math.max(1,d-r1-ri(1,2))}else if(c==='tz'){r1=ri(1,d-1);r2=d-r1}else if(c==='cut'){r1=ri(2,d-1);r2=d-r1+1}else if(c==='tw'){r2=ri(1,4);r1=d+r2}else{r2=ri(1,3);r1=d+r2+ri(1,3)}
+ const A=[ri(-4,4),ri(-4,4)],B=[A[0]+dx,A[1]+dy];const n=d>r1+r2?0:d===r1+r2?1:d>Math.abs(r1-r2)?2:d===Math.abs(r1-r2)?1:0;
+ return{q:`Ile punktów wspólnych mają okręgi \\(${sq('x',A[0])}+${sq('y',A[1])}=${r1*r1}\\) i \\(${sq('x',B[0])}+${sq('y',B[1])}=${r2*r2}\\)?`,f:[{l:'liczba punktów',v:n}],s:[`\\(S_1(${A[0]},${A[1]}),\\ r_1=${r1}\\); \\(S_2(${B[0]},${B[1]}),\\ r_2=${r2}\\).`,`\\(d=\\sqrt{${dx}^2+${dy}^2}=${d}\\); \\(r_1+r_2=${r1+r2}\\), \\(|r_1-r_2|=${Math.abs(r1-r2)}\\).`,`${n===2?'d jest pomiędzy → przecinają się → 2':d===r1+r2?'d = r₁+r₂ → styczne zewnętrznie → 1':d===Math.abs(r1-r2)?'d = |r₁−r₂| → styczne wewnętrznie → 1':d>r1+r2?'d > r₁+r₂ → rozłączne zewnętrznie → 0':'d < |r₁−r₂| → jeden w drugim → 0'}.`]}}}
+],
+ciagi:[
+{n:'Arytmetyczny: wyraz',f(){const a=ri(-10,15),r=pick([-5,-4,-3,-2,2,3,4,5,6,7]),n=ri(5,40);
+ return{q:`Ciąg arytmetyczny: \\(a_1=${a}\\), \\(r=${r}\\). Oblicz \\(a_{${n}}\\).`,f:[{l:`a${n} =`,v:a+(n-1)*r}],s:[`\\(a_n=a_1+(n-1)r\\).`,`\\(a_{${n}}=${a}+${n-1}\\cdot(${r})=${a}+(${(n-1)*r})\\).`,`\\(=${a+(n-1)*r}\\).`]}}},
+{n:'Arytmetyczny: suma',f(){const a=ri(-10,20),r=pick([-3,-2,2,3,4,5]),n=pick([10,12,15,20,25,30]);const an=a+(n-1)*r;
+ return{q:`Ciąg arytmetyczny: \\(a_1=${a}\\), \\(r=${r}\\). Oblicz sumę \\(S_{${n}}\\).`,f:[{l:`S${n} =`,v:(a+an)/2*n}],s:[`Najpierw ostatni wyraz: \\(a_{${n}}=${a}+${n-1}\\cdot(${r})=${an}\\).`,`\\(S_{${n}}=\\frac{a_1+a_{${n}}}{2}\\cdot${n}=\\frac{${a}+(${an})}{2}\\cdot${n}\\).`,`\\(=${pl((a+an)/2)}\\cdot${n}=${(a+an)/2*n}\\).`]}}},
+{n:'Arytmetyczny: różnica',f(){const a=ri(-10,10),r=pick([-4,-3,-2,2,3,4,5]),k=ri(2,5),m=k+ri(2,6);
+ return{q:`W ciągu arytmetycznym \\(a_{${k}}=${a+(k-1)*r}\\) i \\(a_{${m}}=${a+(m-1)*r}\\). Oblicz różnicę \\(r\\) i \\(a_1\\).`,f:[{l:'r =',v:r},{l:'a₁ =',v:a}],s:[`Od \\(a_{${k}}\\) do \\(a_{${m}}\\) jest \\(${m-k}\\) kroków: \\(${m-k}r=${a+(m-1)*r}-(${a+(k-1)*r})=${(m-k)*r}\\).`,`\\(r=${r}\\).`,`\\(a_1=a_{${k}}-${k-1}r=${a+(k-1)*r}-(${(k-1)*r})=${a}\\).`]}}},
+{n:'Geometryczny: wyraz',f(){const a=pick([1,2,3,-1,-2,5]),q=pick([2,-2,3,-3,0.5]),n=ri(3,6);
+ return{q:`Ciąg geometryczny: \\(a_1=${a}\\), \\(q=${q===0.5?'\\frac12':q}\\). Oblicz \\(a_{${n}}\\).`,f:[{l:`a${n} =`,v:a*q**(n-1)}],s:[`\\(a_n=a_1\\cdot q^{n-1}\\).`,`\\(a_{${n}}=${a}\\cdot\\left(${q===0.5?'\\frac12':q}\\right)^{${n-1}}=${a}\\cdot${q===0.5?frac(1,2**(n-1)):q**(n-1)}\\).`,`\\(=${q===0.5?frac(a,2**(n-1)):a*q**(n-1)}\\).`]}}},
+{n:'Geometryczny: suma',f(){const a=pick([1,2,3,-1]),q=pick([2,3,-2]),n=ri(3,6);const S=a*(1-q**n)/(1-q);
+ return{q:`Ciąg geometryczny: \\(a_1=${a}\\), \\(q=${q}\\). Oblicz \\(S_{${n}}\\).`,f:[{l:`S${n} =`,v:S}],s:[`\\(S_n=a_1\\cdot\\frac{1-q^n}{1-q}\\).`,`\\(S_{${n}}=${a}\\cdot\\frac{1-(${q})^{${n}}}{1-(${q})}=${a}\\cdot\\frac{${1-q**n}}{${1-q}}\\).`,`\\(=${S}\\). (Możesz sprawdzić, dodając wyrazy po kolei.)`]}}},
+{n:'Procent składany',f(){const K=pick([1000,2000,4000,5000,10000]),p=pick([2,3,4,5,6]),n=pick([1,2,3]),k=pick([1,1,2,4]);const v=Math.round(K*(1+p/100/k)**(k*n)*100)/100;
+ const kn={1:'roczna',2:'półroczna',4:'kwartalna'}[k];
+ return{q:`Wpłacono ${K} zł na ${n} ${n===1?'rok':'lata'}, oprocentowanie ${p}% w skali roku, kapitalizacja ${kn}. Ile będzie na lokacie? (do grosza)`,f:[{l:'kwota w zł',v:v,tol:0.02}],s:[k===1?`Kapitalizacja roczna: \\(K=${K}\\cdot\\left(1+\\frac{${p}}{100}\\right)^{${n}}\\).`:`Stopa na okres: \\(\\frac{${p}\\%}{${k}}=${pl(p/k)}\\%\\), liczba okresów: \\(${k}\\cdot${n}=${k*n}\\).`,`\\(K=${K}\\cdot${pl(1+p/100/k)}^{${k*n}}\\).`,`\\(K\\approx${pl(v.toFixed(2))}\\) zł.`]}}},
+{n:'Wyraz ze wzoru',f(){const p=ri(-2,3)||1,q=ri(-8,8),c=ri(-9,9),k=ri(2,7);
+ return{q:`Ciąg \\(a_n=${p===1?'':p===-1?'-':p}n^2 ${sgn(q)}n ${sgn(c)}\\). Oblicz \\(a_{${k}}\\).`,f:[{l:`a${k} =`,v:p*k*k+q*k+c}],s:[`Wstaw \\(n=${k}\\): \\(${p}\\cdot${k*k}+(${q})\\cdot${k}+(${c})\\).`,`\\(=${p*k*k}+(${q*k})+(${c})=${p*k*k+q*k+c}\\).`]}}}
+],
+bryly:[
+{n:'Liczenie elementów',f(){const n=ri(3,12),g=pick(['gr','os']),w=pick(['wierzchołków','krawędzi','ścian']);
+ const v=g==='gr'?{wierzchołków:2*n,krawędzi:3*n,ścian:n+2}[w]:{wierzchołków:n+1,krawędzi:2*n,ścian:n+1}[w];
+ return{q:`Ile ${w} ma ${g==='gr'?'graniastosłup':'ostrosłup'} ${n}-kątny?`,f:[{l:'odpowiedź',v}],s:[g==='gr'?'Graniastosłup n-kątny: wierzchołki \\(2n\\), krawędzie \\(3n\\), ściany \\(n+2\\).':'Ostrosłup n-kątny: wierzchołki \\(n+1\\), krawędzie \\(2n\\), ściany \\(n+1\\).',`Dla \\(n=${n}\\): ${v}.`]}}},
+{n:'Przekątna prostopadłościanu',f(){const t=pick([[1,2,2],[2,3,6],[1,4,8],[2,6,9],[4,4,7],[2,10,11],[6,6,7],[3,4,12],[2,4,4],[4,8,8]]).sort(()=>Math.random()-.5);const D=Math.hypot(...t);
+ return{q:`Oblicz przekątną prostopadłościanu o wymiarach \\(${t[0]}\\times${t[1]}\\times${t[2]}\\).`,f:[{l:'D =',v:D}],s:['\\(D=\\sqrt{a^2+b^2+c^2}\\).',`\\(D=\\sqrt{${t[0]**2}+${t[1]**2}+${t[2]**2}}=\\sqrt{${D*D}}=${D}\\).`]}}},
+{n:'Graniastosłup prawidłowy czworokątny',f(){const[a,H,D]=pick([[2,1,3],[4,2,6],[6,7,11],[4,7,9],[6,3,9],[2,4,'']]).slice();const d2=2*a*a+H*H;
+ return{q:`Graniastosłup prawidłowy czworokątny ma krawędź podstawy \\(${a}\\) i wysokość \\(${H}\\). Oblicz objętość i kwadrat długości przekątnej \\(D^2\\).`,f:[{l:'V =',v:a*a*H},{l:'D² =',v:d2}],s:[`Podstawa to kwadrat: \\(P_p=${a}^2=${a*a}\\), \\(V=P_p\\cdot H=${a*a}\\cdot${H}=${a*a*H}\\).`,`Przekątna podstawy: \\(d=${a}\\sqrt2\\), \\(d^2=${2*a*a}\\).`,`\\(D^2=d^2+H^2=${2*a*a}+${H*H}=${d2}\\)${Number.isInteger(Math.sqrt(d2))?`, czyli \\(D=${Math.sqrt(d2)}\\)`:''}.`]}}},
+{n:'Ostrosłup prawidłowy czworokątny',f(){const[l,H,h]=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13],[8,6,10],[6,4.5,7.5]]);const a=2*l;
+ return{q:`Ostrosłup prawidłowy czworokątny ma krawędź podstawy \\(${pl(a)}\\), a wysokość ściany bocznej \\(${pl(h)}\\). Oblicz wysokość \\(H\\) i objętość \\(V\\).`,f:[{l:'H =',v:H},{l:'V =',v:a*a*H/3}],s:[`Trójkąt prostokątny: przeciwprostokątna \\(h=${pl(h)}\\), przyprostokątna \\(\\frac a2=${pl(l)}\\).`,`\\(H=\\sqrt{${pl(h*h)}-${pl(l*l)}}=\\sqrt{${pl(H*H)}}=${pl(H)}\\).`,`\\(V=\\frac13\\cdot${a*a}\\cdot${pl(H)}=${pl(a*a*H/3)}\\).`]}}},
+{n:'Sześcian',f(){const a=ri(2,9);
+ return{q:`Sześcian ma krawędź \\(${a}\\). Oblicz objętość i pole powierzchni całkowitej.`,f:[{l:'V =',v:a**3},{l:'Pc =',v:6*a*a}],s:[`\\(V=a^3=${a}^3=${a**3}\\).`,`\\(P_c=6a^2=6\\cdot${a*a}=${6*a*a}\\). (Przekątna: \\(${a}\\sqrt3\\).)`]}}}
+]};
+
+/* ============ PRZEPISY ============ */
+const Y='#ffd34d';
+const ic=(t,inner)=>`<svg viewBox="0 0 160 100" role="img" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="${TOP[t].c}"/><g font-family="Lexend,sans-serif" fill="#fff" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+const arr=(x,y,w,c='#fff')=>`<path d="M${x} ${y}h${w}m-7-6 7 6-7 6" stroke="${c}" stroke-width="3.5" fill="none"/>`;
+const REC=[
+{id:'podstawa',t:'log',n:'Ta sama podstawa',po:['potęgi','x w wykładniku','„zapisz jako 2ˣ”','punkt na wykresie aˣ'],
+ k:[R`Zamień każdą liczbę na potęgę <b>tej samej podstawy</b>: \(4=2^2,\ \frac18=2^{-3},\ \sqrt2=2^{\frac12}\).`,R`Mnożenie → <b>dodaj</b> wykładniki, dzielenie → <b>odejmij</b>, potęga potęgi → <b>pomnóż</b>.`,R`Ta sama podstawa po obu stronach → <b>porównaj wykładniki</b>.`],
+ ex:R`\(2^{x+1}=8\ \to\ 2^{x+1}=2^3\ \to\ x+1=3\ \to\ x=2\)`,
+ svg:ic('log',`<text x="20" y="50" font-size="34" font-weight="700">8</text>${arr(50,39,32)}<text x="94" y="50" font-size="34" font-weight="700" fill="${Y}">2<tspan dy="-14" font-size="20">3</tspan></text><text x="22" y="88" font-size="22">¼</text>${arr(50,81,24)}<text x="88" y="89" font-size="22" fill="${Y}">2<tspan dy="-9" font-size="14">−2</tspan></text>`)},
+{id:'dopotegi',t:'log',n:'Do jakiej potęgi?',po:['oblicz log','log w logarytmie','punkt na wykresie logₐx','x > log…'],
+ k:[R`\(\log_a b=?\) czytaj jako pytanie: <b>„\(a\) do jakiej potęgi da \(b\)?”</b>`,R`Zapisz \(b\) jako potęgę \(a\) — wykładnik to wynik.`,R`Logarytm w logarytmie? Licz <b>od środka</b>.`],
+ ex:R`\(\log_2 8=?\ \to\ 2^{?}=8=2^3\ \to\ 3\)`,
+ svg:ic('log',`<text x="16" y="66" font-size="46" font-weight="700">2</text><circle cx="60" cy="28" r="15" fill="${Y}"/><text x="60" y="36" font-size="22" font-weight="700" fill="#1b2133" text-anchor="middle" stroke="none">?</text><text x="84" y="66" font-size="40" font-weight="700">= 8</text><text x="16" y="92" font-size="14">log₂8 = ? → 3</text>`)},
+{id:'wzorylog',t:'log',n:'Rozbij liczbę',po:['log 5 = a, log 6 = b…','suma/różnica logarytmów','liczba przed log'],
+ k:[R`Rozłóż liczbę na czynniki, które znasz: \(150=5\cdot5\cdot6\).`,R`Iloczyn → <b>suma</b> logarytmów, iloraz → <b>różnica</b>, potęga → liczba <b>przed</b> log.`,R`Podstaw dane i policz.`],
+ ex:R`\(\log 12=\log(2\cdot2\cdot3)=2\log2+\log3\)`,
+ svg:ic('log',`<text x="80" y="26" text-anchor="middle" font-size="22" font-weight="700">12</text><path d="M70 32 52 48M90 32l18 16M44 64 32 78M54 64l12 14" stroke="#fff" stroke-width="3"/><text x="48" y="62" text-anchor="middle" font-size="20" font-weight="700">4</text><text x="112" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="${Y}">3</text><text x="30" y="95" text-anchor="middle" font-size="18" fill="${Y}">2</text><text x="68" y="95" text-anchor="middle" font-size="18" fill="${Y}">2</text><text x="98" y="92" font-size="13">· → +</text>`)},
+{id:'wykres',t:'log',n:'Przesuń wykres',po:['asymptota','zbiór wartości','dziedzina','przesunięcie, odbicie','rosnąca / malejąca'],
+ k:[R`Zacznij od podstawowego wykresu: \(a^x\) ma asymptotę \(y=0\), \(\log_a x\) ma asymptotę \(x=0\).`,R`Liczba <b>przy x</b> przesuwa w bok — na odwrót: \(x-2\) → w <b>prawo</b>. Liczba <b>na końcu</b> przesuwa w górę/dół.`,R`Podstawa \(>1\) → rosnąca, między 0 a 1 → malejąca. Dziedzina logarytmu: wnętrze \(>0\).`],
+ ex:R`\(2^x-3\): w dół o 3 → asymptota \(y=-3\), ZW \((-3;\infty)\)`,
+ svg:ic('log',`<path d="M8 84h144M34 6v90" stroke="#ffffff80" stroke-width="2"/><path d="M8 70h144" stroke="${Y}" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M10 67C48 65 66 58 80 44S104 12 112 5" stroke="#fff" stroke-width="4" fill="none"/>${arr(112,46,30,Y)}<text x="98" y="95" font-size="12" fill="${Y}">asymptota</text>`)},
+{id:'ramka',t:'log',n:'Wzór z ramki',po:['ramka ze wzorem','pH','decybele','skala Richtera'],
+ k:[R`Wypisz, co jest dane, a czego szukasz.`,R`<b>Wstaw liczby do wzoru</b> z ramki — fizyki nie trzeba rozumieć.`,R`Wylicz logarytm; jeśli szukasz liczby pod logarytmem: \(\log E=12\Rightarrow E=10^{12}\).`],
+ ex:R`\([H^+]=10^{-4}\ \to\ pH=-\log10^{-4}=4\)`,
+ svg:ic('log',`<text x="4" y="55" font-size="15" fill="${Y}">10⁻⁴</text>${arr(36,49,10)}<rect x="50" y="26" width="76" height="46" rx="8" fill="none" stroke="#fff" stroke-width="3"/><text x="88" y="54" text-anchor="middle" font-size="13">−log[H⁺]</text>${arr(128,49,12)}<text x="144" y="58" font-size="22" font-weight="700" fill="${Y}">4</text>`)},
+{id:'odleglosc',t:'geo',n:'Odległość i środek',po:['długość odcinka','obwód','środek','przeciwległe wierzchołki','koniec odcinka'],
+ k:[R`Narysuj schodek: <b>różnica x</b> i <b>różnica y</b>.`,R`Długość = Pitagoras: \(\sqrt{\Delta x^2+\Delta y^2}\).`,R`Środek = <b>średnia</b> x-ów i <b>średnia</b> y-ów.`],
+ ex:R`\(A(1,2),B(4,6)\): \(\sqrt{3^2+4^2}=5\), \(S=\left(\frac52,4\right)\)`,
+ svg:ic('geo',`<path d="M8 90h144M18 6v90" stroke="#ffffff60" stroke-width="2"/><path d="M40 75H125V20" stroke="${Y}" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><path d="M40 75 125 20" stroke="#fff" stroke-width="4"/><circle cx="40" cy="75" r="5"/><circle cx="125" cy="20" r="5"/><circle cx="82.5" cy="47.5" r="6" fill="${Y}"/><text x="26" y="70" font-size="14">A</text><text x="132" y="22" font-size="14">B</text><text x="76" y="92" font-size="13" fill="${Y}">Δx</text><text x="130" y="54" font-size="13" fill="${Y}">Δy</text><text x="70" y="40" font-size="13" fill="${Y}">S</text>`)},
+{id:'okrag',t:'geo',n:'Odczytaj S i r',po:['równanie okręgu','punkt należy do okręgu?','okrąg a osie'],
+ k:[R`Środek ma <b>odwrotne znaki</b> niż w nawiasach: \((x+3)^2\) → \(a=-3\).`,R`Promień to <b>pierwiastek</b> z prawej strony: \(=9\) → \(r=3\).`,R`Punkt należy? Podstaw. Okrąg a osie: porównaj \(|a|\) i \(|b|\) z \(r\).`],
+ ex:R`\((x+3)^2+(y-1)^2=4\ \to\ S(-3,1),\ r=2\)`,
+ svg:ic('geo',`<circle cx="66" cy="50" r="38" fill="none" stroke="#fff" stroke-width="4"/><circle cx="66" cy="50" r="5" fill="${Y}"/><path d="M66 50 99 31" stroke="${Y}" stroke-width="3.5"/><text x="84" y="52" font-size="16" font-weight="700" fill="${Y}">r</text><text x="44" y="72" font-size="14" fill="${Y}">S(a,b)</text><text x="110" y="88" font-size="12">r = √…</text>`)},
+{id:'dwaokregi',t:'geo',n:'Dwa okręgi: d kontra r₁+r₂',po:['dwa okręgi','styczne','punkty wspólne','prosta i okrąg'],
+ k:[R`Odczytaj oba środki i promienie.`,R`Policz \(d\) — odległość środków.`,R`Porównaj: \(d=r_1+r_2\) → styczne (1 pkt), \(d\) większe → 0, \(d\) pomiędzy \(|r_1-r_2|\) a \(r_1+r_2\) → 2.`],
+ ex:R`\(r_1=3,\ r_2=2,\ d=5=3+2\) → styczne zewnętrznie`,
+ svg:ic('geo',`<circle cx="52" cy="48" r="32" fill="none" stroke="#fff" stroke-width="4"/><circle cx="110" cy="48" r="26" fill="none" stroke="${Y}" stroke-width="4"/><path d="M52 48h58" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><circle cx="52" cy="48" r="4"/><circle cx="110" cy="48" r="4" fill="${Y}"/><text x="74" y="42" font-size="14" font-weight="700">d</text><text x="44" y="96" font-size="12">d = r₁ + r₂ ?</text>`)},
+{id:'symetria',t:'geo',n:'Lustro: tabelka znaków',po:['symetryczny względem osi','względem (0,0)','względem punktu','obraz okręgu'],
+ k:[R`Oś <b>OX</b> → zmień znak <b>y</b>. Oś <b>OY</b> → zmień znak <b>x</b>.`,R`Punkt \((0,0)\) → zmień <b>oba</b> znaki.`,R`Względem punktu \(P\): \(P\) jest <b>środkiem</b> odcinka. Okrąg: przekształć tylko środek.`],
+ ex:R`\(P(3,1)\) względem OX → \((3,-1)\)`,
+ svg:ic('geo',`<path d="M80 6v88" stroke="${Y}" stroke-width="3" stroke-dasharray="7 5"/><circle cx="42" cy="42" r="8"/><circle cx="118" cy="42" r="8" fill="none" stroke="#fff" stroke-width="3"/><path d="M52 42h56" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><text x="18" y="74" font-size="15">(x, y)</text><text x="96" y="74" font-size="15">(−x, y)</text><text x="86" y="95" font-size="12" fill="${Y}">OY</text>`)},
+{id:'wstawn',t:'ciagi',n:'Wstaw n do wzoru',po:['dany wzór aₙ','oblicz a₅','aₙ₊₁','ile wyrazów = 0','rekurencja','monotoniczność'],
+ k:[R`Wzór \(a_n\) to maszynka: wrzucasz numer \(n\), wychodzi wyraz.`,R`Za <b>każde</b> \(n\) wstaw liczbę (albo \(n+1\) w nawiasie).`,R`Rekurencja: licz wyraz po wyrazie. Monotoniczność: znak \(a_{n+1}-a_n\).`],
+ ex:R`\(a_n=2n+1\): \(a_3=2\cdot3+1=7\)`,
+ svg:ic('ciagi',`<text x="14" y="36" font-size="22" font-weight="700">aₙ = 2n+1</text><rect x="12" y="52" width="46" height="34" rx="9" fill="${Y}"/><text x="35" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#1b2133">n=3</text>${arr(64,69,28)}<text x="102" y="77" font-size="22" font-weight="700">a₃=7</text>`)},
+{id:'ciag',t:'ciagi',n:'Dodajesz czy mnożysz?',po:['ciąg arytmetyczny','ciąg geometryczny','różnica / iloraz','„wstawiono liczby”','znajdź x'],
+ k:[R`Dodajesz stałą → <b>arytmetyczny</b> (\(r\)). Mnożysz przez stałą → <b>geometryczny</b> (\(q\)).`,R`Wypisz \(a_1\), \(r\) lub \(q\), \(n\).`,R`\(a_n=a_1+(n-1)r\) albo \(a_n=a_1q^{n-1}\). Trzy kolejne: środkowy = średnia (arytm.), środkowy² = iloczyn (geom.).`],
+ ex:R`\(2,5,8\ldots\ (r=3)\): \(a_{10}=2+9\cdot3=29\)`,
+ svg:ic('ciagi',`${[20,60,100,140].map(x=>`<circle cx="${x}" cy="32" r="9"/>`).join('')}${[40,80,120].map(x=>`<text x="${x}" y="17" text-anchor="middle" font-size="13" fill="${Y}">+3</text>`).join('')}${[[20,4],[60,6],[100,9],[140,13]].map(([x,r])=>`<circle cx="${x}" cy="72" r="${r}" fill="${Y}"/>`).join('')}${[40,80,120].map(x=>`<text x="${x}" y="96" text-anchor="middle" font-size="13">×2</text>`).join('')}`)},
+{id:'suma',t:'ciagi',n:'Pierwszy, ostatni, ile',po:['oblicz sumę','S₁₀₀','suma liczb …','suma wyrazów nieparzystych'],
+ k:[R`Wypisz <b>pierwszy</b> i <b>ostatni</b> wyraz.`,R`Policz, <b>ile</b> ich jest: \(n=\frac{\text{ost}-\text{pierw}}{r}+1\).`,R`\(S=\frac{\text{pierwszy}+\text{ostatni}}{2}\cdot n\). Geometryczny: \(S_n=a_1\frac{1-q^n}{1-q}\).`],
+ ex:R`\(3+10+\ldots+346\): \(n=50\), \(S=\frac{3+346}2\cdot50=8725\)`,
+ svg:ic('ciagi',`${[0,1,2,3,4,5].map(i=>`<rect x="${14+i*23}" y="${80-12-i*11}" width="16" height="${12+i*11}" rx="3" fill="${i===0||i===5?Y:'#fff'}"/>`).join('')}<text x="10" y="96" font-size="12" fill="${Y}">pierwszy</text><text x="112" y="96" font-size="12" fill="${Y}">ostatni</text>`)},
+{id:'procent',t:'ciagi',n:'Procent składany',po:['lokata','kapitalizacja','odsetki','oprocentowanie roczne'],
+ k:[R`Stopa na jeden okres = \(\frac{p\%}{\text{ile razy w roku}}\).`,R`Liczba okresów = ile razy w roku × liczba lat.`,R`\(K=K_0\cdot(1+\text{stopa})^{\text{okresy}}\). Odsetki = kwota końcowa − wpłata.`],
+ ex:R`20 000 zł, 5%, 2 lata: \(20\,000\cdot1{,}05^2=22\,050\) zł`,
+ svg:ic('ciagi',`${[[30,2],[75,3],[120,5]].map(([x,n])=>Array.from({length:n},(_,j)=>`<ellipse cx="${x}" cy="${84-j*9}" rx="17" ry="5.5" fill="${Y}" stroke="#0f8b8d" stroke-width="1.5"/>`).join('')).join('')}<text x="138" y="30" font-size="26" font-weight="700">%</text><path d="M48 60 58 52M93 50l10-8" stroke="#fff" stroke-width="3"/>`)},
+{id:'liczenie',t:'bryly',n:'Policz z n',po:['ile krawędzi','ile ścian','ile wierzchołków','ile przekątnych','kąt między ścianami'],
+ k:[R`Graniastosłup n-kątny: wierzchołki \(2n\), krawędzie \(3n\), ściany \(n+2\), przekątne \(n(n-3)\).`,R`Ostrosłup n-kątny: wierzchołki \(n+1\), krawędzie \(2n\), ściany \(n+1\).`,R`Kąt w n-kącie foremnym: \(\frac{(n-2)\cdot180^\circ}{n}\).`],
+ ex:R`27 krawędzi: \(3n=27\to n=9\) — dziewięciokąt`,
+ svg:ic('bryly',`<path d="M20 86h60l-26-18zM20 36h60l-26-18zM20 86V36M80 86V36" stroke="#fff" stroke-width="3" fill="none"/><path d="M54 68V18" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 4"/>${[[20,86],[80,86],[54,68],[20,36],[80,36],[54,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${Y}"/>`).join('')}<text x="98" y="36" font-size="16" font-weight="700">2n</text><text x="98" y="60" font-size="16" font-weight="700">3n</text><text x="98" y="84" font-size="16" font-weight="700" fill="${Y}">n+2</text>`)},
+{id:'trojkat',t:'bryly',n:'Znajdź trójkąt prostokątny',po:['przekątna','wysokość','kąt nachylenia','cosinus','odległość od płaszczyzny','rzut'],
+ k:[R`Narysuj bryłę i zaznacz <b>wysokość</b>.`,R`Znajdź <b>trójkąt z kątem prostym</b>: wysokość + odcinek w podstawie (połowa przekątnej, a/2, promień…).`,R`Dwa boki znane → <b>Pitagoras</b>. Bok i kąt → <b>sin/cos/tg</b>.`],
+ ex:R`krawędź boczna 10, połowa przekątnej 6 → \(H=\sqrt{100-36}=8\)`,
+ svg:ic('bryly',`<path d="M18 86h88l36-20H54z" stroke="#fff" stroke-width="3" fill="none"/><path d="M80 10 80 76 124 76z" fill="${Y}" fill-opacity=".55" stroke="${Y}" stroke-width="3"/><path d="M80 10 18 86M80 10l26 76M80 10l62-20M80 10 54 66" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M80 68h8v8" stroke="#1b2133" stroke-width="2" fill="none"/>`)},
+{id:'objetosc',t:'bryly',n:'Objętość = podstawa × wysokość',po:['objętość','pole powierzchni','pole podstawy'],
+ k:[R`Policz <b>pole podstawy</b> \(P_p\) (kwadrat, prostokąt, trójkąt równoboczny…).`,R`Znajdź <b>wysokość</b> \(H\) (często przepisem „trójkąt prostokątny”).`,R`Graniastosłup \(V=P_p\cdot H\). Ostrosłup \(V=\frac13P_p\cdot H\).`],
+ ex:R`podstawa 6×8, \(H=10\): ostrosłup \(V=\frac13\cdot48\cdot10=160\)`,
+ svg:ic('bryly',`<path d="M26 58h56v32H26z" fill="${Y}"/><path d="M26 30h56v60H26zM26 30l18-16h56L82 30M100 14v60L82 90" stroke="#fff" stroke-width="3" fill="none"/><path d="M82 58l18-16" stroke="${Y}" stroke-width="3"/><text x="108" y="52" font-size="16" font-weight="700">Pp·H</text><text x="108" y="76" font-size="13" fill="${Y}">ostr. ×⅓</text>`)}
+];
+const RBY={};REC.forEach(r=>RBY[r.id]=r);
+const RMAP={
+log:'wzorylog dopotegi dopotegi podstawa podstawa wzorylog wzorylog dopotegi dopotegi ramka ramka ramka wykres wykres wykres wzorylog wykres wykres podstawa wykres wykres wykres dopotegi wykres podstawa wykres',
+geo:'symetria symetria dwaokregi dwaokregi odleglosc symetria symetria symetria dwaokregi odleglosc odleglosc odleglosc odleglosc okrag okrag okrag okrag dwaokregi odleglosc dwaokregi',
+ciagi:'ciag suma ciag wstawn procent procent procent ciag suma suma ciag ciag ciag wstawn ciag ciag ciag ciag ciag ciag ciag wstawn wstawn ciag wstawn wstawn ciag wstawn wstawn wstawn wstawn',
+bryly:'objetosc objetosc liczenie trojkat trojkat objetosc objetosc objetosc liczenie objetosc trojkat trojkat liczenie liczenie liczenie objetosc liczenie liczenie trojkat trojkat trojkat objetosc objetosc'};
+for(const t in RMAP){const L=RMAP[t].split(' ');if(L.length!==TOP[t].tasks.length)console.error('RMAP',t,L.length);TOP[t].tasks.forEach((x,i)=>x.r=L[i])}
+const DZ=[['podstawa','dopotegi'],['wzorylog','ramka'],['wykres','odleglosc'],['okrag','symetria'],['dwaokregi','ciag'],['wstawn','suma'],['procent','liczenie'],['trojkat','objetosc']];
+
+/* ============ STAN ============ */
+const KEY='matma3lo.v1';
+let P={t:{},o:{},plan:{},g:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)P=Object.assign(P,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const UI={};               // stan zadań w tej sesji
+const S={tab:{},ti:{},g:{},oi:0,of:'all',mix:null,cur:null};
+const ids=t=>TOP[t].tasks.map((_,i)=>t+i);
+const task=id=>{const t=id.replace(/\d+$/,'');return TOP[t].tasks[+id.slice(t.length)]};
+const tOf=id=>id.replace(/\d+$/,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=t=>{const L=ids(t);return Math.round(100*L.filter(i=>P.t[i]===1).length/L.length)};
+const oralPct=()=>Math.round(100*ORAL.filter((_,i)=>P.o[i]===1).length/ORAL.length);
+const app=document.getElementById('app');
+function tex(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
+
+/* ============ WIDOKI ============ */
+const ds=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function streak(){const L=P.days||[];const d=new Date();let n=0;if(!L.includes(ds(d)))d.setDate(d.getDate()-1);while(L.includes(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+function home(){
+  const L=['log','geo','ciagi','bryly'];
+  const bad=Object.keys(P.t).filter(k=>P.t[k]===0).length;
+  const d=P.dz||0,next=d<DZ.length?DZ[d]:null,st=streak(),done=P.days&&P.days.includes(ds(new Date()));
+  return `<h1>Przygotowanie do egzaminu z matematyki</h1>
+  <p class="lead">Nie musisz robić 100 zadań. Wystarczy 16 przepisów — każde zadanie z testów rozwiązuje się jednym z nich.</p>
+  <a class="hero" href="#dzis"><div><h2>Dzisiejsza porcja · 10 minut</h2>
+  <p>${next?`Porcja ${d+1} z ${DZ.length}: <b>${next.map(r=>RBY[r].n).join('</b> i <b>')}</b>`:'Wszystkie przepisy za Tobą — teraz porcje powtórkowe.'}</p>
+  <p>${done?'Dzisiejsza porcja zrobiona. Możesz zrobić kolejną.':st?`Seria: ${st} ${st===1?'dzień':'dni'} z rzędu — nie przerywaj!`:'Zacznij serię dni z rzędu.'}</p>
+  <span class="wbtn">Start</span></div><div class="ics">${(next||['ciag','trojkat']).map(r=>RBY[r].svg).join('')}</div></a>
+  <div class="cards">
+  <a class="tc" href="#przepisy" style="--c:#1b2133"><div class="pic"><div class="mini4">${['dopotegi','okrag','ciag','trojkat'].map(r=>RBY[r].svg).join('')}</div></div><div class="tx"><b>16 przepisów</b><small>obrazkowe karty: po czym poznać zadanie i co robić</small></div></a>
+  <a class="tc" href="#rozpoznaj" style="--c:var(--red)"><div class="pic">${pics.rozp}</div><div class="tx"><b>Co to za zadanie?</b><small>nic nie liczysz — tylko wybierasz przepis. 10 sekund na zadanie</small></div></a>
+  <a class="tc" href="#ustny" style="--c:#1b2133"><div class="pic">${pics.ustny}</div><div class="tx"><b>Egzamin ustny — 30 pytań</b><small>fiszki · umiem ${oralPct()}%</small><div class="bar"><i style="width:${oralPct()}%;background:var(--red)"></i></div></div></a>
+  </div>
+  <h2>Działy: ściągi, wszystkie zadania i trening</h2>
+  <div class="cards">
+  ${L.map(t=>`<a class="tc" href="#${t}" style="--c:${TOP[t].c}"><div class="pic">${pics[t]}</div><div class="tx"><b>${TOP[t].name}</b><small>${TOP[t].tasks.length} zadań · opanowane ${pct(t)}%</small><div class="bar"><i style="width:${pct(t)}%"></i></div></div></a>`).join('')}
+  </div>
+  <div class="acts"><a class="btn" href="#mix" style="text-decoration:none;display:inline-grid;place-items:center">Próbny test (12 zadań)</a>${bad?`<a class="btn alt" href="#bledy" style="text-decoration:none;display:inline-grid;place-items:center">Powtórka błędów (${bad})</a>`:''}</div>
+  <h2>Plan na dwa tygodnie</h2>
+  <ol class="steps"><li><b>Dni 1–8:</b> codziennie jedna „Dzisiejsza porcja” — 2 nowe przepisy, kilka zadań, szybkie rozpoznawanie.</li><li><b>Dni 9–12:</b> porcja powtórkowa + „Co to za zadanie?” + jeden próbny test.</li><li><b>Dni 13–14:</b> fiszki ustne na głos i powtórka błędów.</li></ol>
+  <p class="small" style="margin-top:14px">Postępy zapisują się w tej przeglądarce (na tym urządzeniu).</p>`;
+}
+function topic(t){
+  const T=TOP[t],tab=S.tab[t]||'teoria';
+  let body='';
+  if(tab==='teoria') body=T.theory().map(s=>`<div class="box"><h3>${s.h}</h3>${s.b}</div>`).join('')+`<div class="acts"><button class="btn" data-act="tab" data-t="zad">Przejdź do zadań</button></div>`;
+  if(tab==='zad'){const L=ids(t),i=S.ti[t]||0;
+    body=`<div class="qnav">${L.map((id,k)=>`<button data-act="goto" data-i="${k}" class="${k===i?'cur ':''}${P.t[id]===1?'ok':P.t[id]===0?'bad':''}" aria-label="Zadanie ${k+1}">${k+1}</button>`).join('')}</div>${taskHTML(L[i],{n:i+1,of:L.length})}`}
+  if(tab==='tren') body=genHTML(t);
+  return `<div class="band" style="--c:${T.c}"><h1>${T.name}</h1><p>${T.desc}</p></div>
+  <div class="tabs">${[['teoria','Ściąga'],['zad','Zadania testowe'],['tren','Trening na liczbach']].map(([k,l])=>`<button data-act="tab" data-t="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>${body}`;
+}
+function taskHTML(id,ctx){
+  const T=task(id),u=UI[id]||(UI[id]={order:shuffle([0,1,2,3]),wrong:[],ok:false,h:0,first:true});
+  const st=T.s.length,rc=RBY[T.r];
+  return `<div class="task"><div class="no">Zadanie ${ctx.n} z ${ctx.of}${ctx.tag?' · '+ctx.tag:''}</div><div class="q">${T.q}</div>
+  ${u.rec?`<div class="rmini">${rc.svg}<div><b>Przepis: ${rc.n}</b><ol class="steps">${rc.k.map(x=>`<li>${x}</li>`).join('')}</ol></div></div>`:`<div class="rhelp"><button class="rbtn" data-act="showrec">${rc.svg}<span>Nie wiesz, od czego zacząć? Zobacz przepis</span></button></div>`}
+  <div class="opts">${u.order.map((k,j)=>`<button class="opt ${u.ok&&k===T.a?'ok':''} ${u.wrong.includes(k)?'bad':''}" data-act="opt" data-k="${k}" ${u.ok?'disabled':''}><span class="l">${'ABCD'[j]}</span><span>${T.o[k]}</span></button>`).join('')}</div>
+  ${u.ok?`<p class="msg ok">Dobrze! ${u.wrong.length?'Za '+(u.wrong.length+1)+'. razem — spróbuj to zadanie jeszcze raz za kilka dni.':'Za pierwszym razem.'}</p>`:u.wrong.length?`<p class="msg bad">To nie ta odpowiedź. Spróbuj jeszcze raz albo weź podpowiedź.</p>`:''}
+  ${u.h?`<ol class="steps">${T.s.slice(0,u.h).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+  <div class="acts">${u.h<st?`<button class="btn alt" data-act="hint">${u.h?'Następny krok':'Podpowiedź'} (${u.h}/${st})</button>`:''}${u.h<st?`<button class="btn alt" data-act="sol">Całe rozwiązanie</button>`:''}
+  ${ctx.prev!==false?`<button class="btn alt" data-act="prev" ${ctx.n===1?'disabled':''}>← Poprzednie</button>`:''}<button class="btn" data-act="next">${ctx.last?'Zakończ':'Następne →'}</button></div></div>`;
+}
+function genHTML(t){
+  const G=GEN[t],gi=S.g[t]||0;
+  if(!S.cur||S.cur.t!==t||S.cur.gi!==gi){S.cur={t,gi,p:G[gi].f(),res:null,h:0}}
+  const c=S.cur,p=c.p;
+  return `<p class="small">Liczby losują się za każdym razem — rób tyle, aż wyjdzie kilka razy z rzędu. Ułamki wpisuj jako 3/2, dziesiętne z przecinkiem lub kropką.</p>
+  <div class="chips" style="--c:${TOP[t].c}">${G.map((g,i)=>`<button class="chip ${i===gi?'on':''}" data-act="gen" data-i="${i}">${g.n}</button>`).join('')}</div>
+  <div class="task"><div class="no">Trening · rozwiązane dziś: ${P.g||0}</div><div class="q">${p.q}</div>
+  <form class="inrow" data-act="check">${p.f.map((f,i)=>`<label>${f.l}<input id="gin${i}" inputmode="decimal" autocomplete="off" class="${c.res?c.res[i]?'ok':'bad':''}" value="${c.val?String(c.val[i]).replace(/[&<>"']/g,ch=>'&#'+ch.charCodeAt(0)+';'):''}"></label>`).join('')}<button class="btn" type="submit">Sprawdź</button></form>
+  ${c.res?(c.res.every(Boolean)?`<p class="msg ok">Dobrze!</p>`:`<p class="msg bad">Coś się nie zgadza (czerwone pole). Popraw albo zobacz kroki.</p>`):''}
+  ${c.h?`<ol class="steps">${p.s.slice(0,c.h).map(x=>`<li>${x}</li>`).join('')}</ol>`:''}
+  <div class="acts">${c.h<p.s.length?`<button class="btn alt" data-act="ghint">${c.h?'Następny krok':'Podpowiedź'}</button><button class="btn alt" data-act="gsol">Pokaż rozwiązanie</button>`:''}<button class="btn" data-act="gnew">Nowe zadanie</button></div></div>`;
+}
+function oral(){
+  const f=S.of,list=ORAL.map((o,i)=>i).filter(i=>f==='all'||(f==='rep'?P.o[i]!==1:ORAL[i].t===f));
+  if(!list.includes(S.oi))S.oi=list[0]??0;
+  const i=S.oi,o=ORAL[i],k=list.indexOf(i);
+  const fl=[['all','Wszystkie'],['rep','Do powtórki'],['log','Logarytmy'],['geo','Geometria'],['ciagi','Ciągi'],['bryly','Bryły']];
+  return `<div class="band" style="--c:#1b2133"><h1>Egzamin ustny</h1><p>Przeczytaj pytanie, odpowiedz <b>na głos</b> własnymi słowami, dopiero potem odkryj odpowiedź i oceń się uczciwie.</p></div>
+  <div class="chips" style="--c:#1b2133">${fl.map(([k,l])=>`<button class="chip ${f===k?'on':''}" data-act="ofilt" data-f="${k}">${l}</button>`).join('')}</div>
+  ${list.length?`<div class="flash" style="--c:${TOP[o.t].c}"><div class="no small">Pytanie ${i+1} z 30 · ${TOP[o.t].short} · ${k+1}/${list.length} w tym widoku</div><div class="q">${o.q}</div>
+  ${S.flip?`<div class="ans">${o.a}</div><div class="acts"><button class="btn" data-act="know" data-v="1" style="background:var(--ok)">Umiem</button><button class="btn" data-act="know" data-v="0" style="background:var(--bad)">Jeszcze nie</button></div>`:`<div class="acts"><button class="btn" data-act="flip">Pokaż odpowiedź</button><button class="btn alt" data-act="onext">Pomiń →</button></div>`}</div>`:`<div class="box"><h3>Wszystko opanowane!</h3><p>Nie ma pytań do powtórki. Wybierz „Wszystkie”, żeby przejść je jeszcze raz.</p></div>`}
+  <h2>Wszystkie pytania</h2><p class="small">Zielone — umiem, czerwone — do powtórki. Kliknij, żeby przejść do pytania.</p>
+  <div class="olist">${ORAL.map((x,j)=>`<button data-act="ogo" data-i="${j}" class="${j===i?'cur':''}"><span class="d ${P.o[j]===1?'ok':P.o[j]===0?'bad':''}"></span><span>${j+1}. ${x.q}</span></button>`).join('')}</div>`;
+}
+/* ============ PRZEPISY: WIDOKI ============ */
+const allIds=()=>['log','geo','ciagi','bryly'].flatMap(ids);
+const tasksOf=r=>allIds().filter(id=>task(id).r===r);
+function recipeHTML(r,full){const c=RBY[r],n=REC.indexOf(c)+1;
+  return `<div class="recipe" style="--c:${TOP[c.t].c}"><div class="head">${c.svg}<div><div class="small" style="color:#ffffffd0">Przepis ${n} z ${REC.length} · ${TOP[c.t].short}</div><h2>${c.n}</h2></div></div>
+  <div class="bd big"><b>Poznasz po:</b><div class="po">${c.po.map(x=>`<span>${x}</span>`).join('')}</div><b>Co robisz:</b><ol class="steps">${c.k.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ex"><b>Przykład:</b> ${c.ex}</div>
+  ${full?`<div class="acts"><button class="btn" data-act="rprac" data-r="${r}">Przećwicz ten przepis (${tasksOf(r).length} zadań)</button><button class="btn alt" data-act="rclose">← Wszystkie przepisy</button></div>`:''}</div></div>`}
+function recipes(){
+  if(S.ses)return sesHTML();
+  if(S.rec)return recipeHTML(S.rec,true);
+  return `<div class="band" style="--c:#1b2133"><h1>16 przepisów</h1><p>Każde zadanie z testów rozwiązuje się jednym z tych schematów. Kliknij obrazek, żeby zobaczyć kroki.</p></div>
+  ${['log','geo','ciagi','bryly'].map(t=>`<h2>${TOP[t].name}</h2><div class="rgrid">${REC.filter(r=>r.t===t).map(r=>`<button class="rc" data-act="ropen" data-r="${r.id}">${r.svg}<div class="tx"><span class="small">Przepis ${REC.indexOf(r)+1}</span><b>${r.n}</b></div></button>`).join('')}</div>`).join('')}`}
+function recOpts(id){const r=task(id).r,tp=RBY[r].t;const same=shuffle(REC.filter(x=>x.t===tp&&x.id!==r)).slice(0,2);const other=shuffle(REC.filter(x=>x.t!==tp)).slice(0,3-same.length);return shuffle([r,...same.map(x=>x.id),...other.map(x=>x.id)])}
+function recHTML(id,i){const T=task(id),s=S.ses,ch=s.pick[i],good=RBY[T.r];
+  return `<div class="task"><div class="no">Nie licz! Tylko rozpoznaj: którym przepisem to rozwiążesz?</div><div class="q">${T.q}</div>
+  <div class="rgrid">${s.opt[i].map(r=>{const c=RBY[r];const st=ch?(r===T.r?'ok':r===ch?'bad':''):'';return `<button class="rc ${st}" data-act="rpick" data-r="${r}" ${ch?'disabled':''}>${c.svg}<div class="tx"><b>${c.n}</b></div></button>`}).join('')}</div>
+  ${ch?`<p class="msg ${ch===T.r?'ok':'bad'}">${ch===T.r?'Tak!':'Nie tym razem.'} To przepis „${good.n}”.</p><div class="ex"><b>Pierwszy krok:</b> ${good.k[0]}</div><div class="acts"><button class="btn" data-act="snext">Dalej →</button></div>`:''}</div>`}
+
+/* ============ SESJE (dziś, rozpoznaj, przepis, test, błędy) ============ */
+const INTRO={
+ dzis:()=>{const d=P.dz||0,next=d<DZ.length?DZ[d]:null;return{t:'Dzisiejsza porcja',p:next?`Porcja ${d+1} z ${DZ.length}. Poznasz 2 przepisy, zrobisz z nimi 4 zadania i 4 razy rozpoznasz typ zadania. Około 10 minut.`:'Porcja powtórkowa: 6 razy rozpoznaj przepis i zrób 4 zadania z różnych działów.',ics:next||[]}},
+ rozpoznaj:()=>({t:'Co to za zadanie?',p:'Zobaczysz 12 zadań. Nic nie licz — wybierz tylko obrazek z przepisem, którym się je rozwiązuje. To jest najważniejsza umiejętność: wiedzieć, od czego zacząć.',ics:[]}),
+ mix:()=>({t:'Próbny test',p:'12 losowych zadań ze wszystkich działów. Liczy się pierwsza odpowiedź — jak na sprawdzianie.',ics:[]}),
+ bledy:()=>({t:'Powtórka błędów',p:'Zadania, w których ostatnio pierwsza odpowiedź była zła.',ics:[]})};
+function intro(k){const I=INTRO[k]();const st=streak();
+  return `<div class="band" style="--c:var(--red)"><h1>${I.t}</h1><p>${I.p}</p>${k==='dzis'&&st?`<p><b>Seria: ${st} ${st===1?'dzień':'dni'} z rzędu</b></p>`:''}</div>
+  ${I.ics.length?`<div class="rgrid">${I.ics.map(r=>`<div class="rc">${RBY[r].svg}<div class="tx"><b>${RBY[r].n}</b></div></div>`).join('')}</div>`:''}
+  <div class="acts"><button class="btn" data-act="begin" data-k="${k}" style="--c:var(--red)">Zaczynam</button></div>`}
+function begin(k,arg){let items,title;
+  if(k==='dzis'){const d=P.dz||0;
+    if(d<DZ.length){const rs=DZ[d],learned=DZ.slice(0,d+1).flat();items=[];
+      rs.forEach(r=>{items.push({k:'card',r});shuffle(tasksOf(r)).slice(0,2).forEach(id=>items.push({k:'task',id}))});
+      shuffle(allIds().filter(id=>learned.includes(task(id).r))).slice(0,4).forEach(id=>items.push({k:'rec',id}));title=`Porcja ${d+1} z ${DZ.length}`}
+    else{const a=shuffle(allIds());items=shuffle([...a.slice(0,6).map(id=>({k:'rec',id})),...a.slice(6,10).map(id=>({k:'task',id}))]);title='Porcja powtórkowa'}}
+  if(k==='rozpoznaj'){items=shuffle(allIds()).slice(0,12).map(id=>({k:'rec',id}));title='Co to za zadanie?'}
+  if(k==='mix'){items=shuffle(['log','geo','ciagi','bryly'].flatMap(t=>shuffle(ids(t)).slice(0,3))).map(id=>({k:'task',id}));title='Próbny test'}
+  if(k==='bledy'){items=shuffle(Object.keys(P.t).filter(x=>P.t[x]===0)).map(id=>({k:'task',id}));title='Powtórka błędów';if(!items.length){location.hash='home';return}}
+  if(k==='przepis'){items=shuffle(tasksOf(arg)).map(id=>({k:'task',id}));title='Przepis: '+RBY[arg].n}
+  S.ses={k,arg,items,i:0,r:{},pick:{},opt:{},title};
+  items.forEach((it,i)=>{if(it.k==='task')delete UI[it.id];if(it.k==='rec')S.ses.opt[i]=recOpts(it.id)})}
+function sesHTML(){const s=S.ses,n=s.items.length;
+  const band=p=>`<div class="band" style="--c:var(--red)"><h1>${s.title}</h1><div class="prog"><i style="width:${Math.round(100*s.i/n)}%"></i></div>${p?`<p>${p}</p>`:''}</div>`;
+  if(s.i>=n)return band('')+sesEnd();
+  const it=s.items[s.i],p=`Krok ${s.i+1} z ${n}`;
+  if(it.k==='card')return band(p+' · nowy przepis')+recipeHTML(it.r)+`<div class="acts"><button class="btn" data-act="snext" style="--c:var(--red)">Rozumiem — przećwiczmy →</button></div>`;
+  if(it.k==='rec')return band(p)+`<div style="--c:${TOP[tOf(it.id)].c}">${recHTML(it.id,s.i)}</div>`;
+  return band(p)+`<div style="--c:${TOP[tOf(it.id)].c}">${taskHTML(it.id,{n:s.i+1,of:n,tag:TOP[tOf(it.id)].short,prev:false,last:s.i===n-1})}</div>`}
+function sesEnd(){const s=S.ses;const sc=s.items.map((it,i)=>i).filter(i=>s.items[i].k!=='card');const good=sc.filter(i=>s.r[i]).length;
+  if(s.k==='dzis'&&!s.done){s.done=1;if((P.dz||0)<DZ.length&&s.title.startsWith('Porcja '+((P.dz||0)+1)))P.dz=(P.dz||0)+1;P.days=P.days||[];const t=ds(new Date());if(!P.days.includes(t))P.days.push(t);save()}
+  const wr=sc.filter(i=>!s.r[i]&&s.items[i].k==='task').map(i=>s.items[i].id);
+  const wrr=sc.filter(i=>!s.r[i]&&s.items[i].k==='rec').map(i=>task(s.items[i].id).r);
+  const st=streak();
+  return `<div class="box"><div class="score">${good} / ${sc.length}</div>
+  <p>${good===sc.length?'Perfekcyjnie!':good>=sc.length*0.7?'Bardzo dobrze!':good>=sc.length*0.5?'Połowa jest — obejrzyj jeszcze raz przepisy poniżej.':'Spokojnie — wróć do przepisów i spróbuj jeszcze raz.'}${s.k==='dzis'?` Seria: <b>${st} ${st===1?'dzień':'dni'}</b> z rzędu.`:''}</p>
+  ${wrr.length?`<h3>Przepisy do powtórki</h3><div class="rgrid">${[...new Set(wrr)].map(r=>`<button class="rc" data-act="ropen2" data-r="${r}">${RBY[r].svg}<div class="tx"><b>${RBY[r].n}</b></div></button>`).join('')}</div>`:''}
+  ${wr.length?`<h3>Zadania z błędem</h3><ul>${wr.map(id=>`<li>${TOP[tOf(id)].short}: <a href="#${tOf(id)}" data-act="jump" data-id="${id}">zadanie ${+id.replace(/\D/g,'')+1}</a></li>`).join('')}</ul>`:''}
+  <div class="acts">${s.k==='dzis'?'':`<button class="btn" data-act="again" style="--c:var(--red)">Jeszcze raz</button>`}<a class="btn alt" href="#home" style="text-decoration:none;display:inline-grid;place-items:center">Strona główna</a></div></div>`}
+
+/* ============ ROUTER ============ */
+const VIEWS=['home','dzis','przepisy','rozpoznaj','log','geo','ciagi','bryly','ustny','mix','bledy'];
+function route(){
+  let r=location.hash.slice(1)||'home';
+  if(!VIEWS.includes(r))r='home';
+  if(r!==S.view){S.ses=null;S.flip=false;S.rec=null}
+  S.view=r;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r||(r==='bledy'&&a.dataset.r==='mix')));
+  app.style.setProperty('--c',TOP[r]?TOP[r].c:'var(--blue)');
+  app.innerHTML=r==='home'?home():TOP[r]?topic(r):r==='ustny'?oral():r==='przepisy'?recipes():S.ses?sesHTML():intro(r);
+  tex(app);
+}
+function rerender(keep){const y=scrollY;route();if(keep)scrollTo(0,y)}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ============ ZDARZENIA ============ */
+function num(s){s=String(s).trim().replace(/\s/g,'').replace(/−/g,'-').replace(',','.');if(!s)return NaN;
+  if(s.includes('/')){const[a,b]=s.split('/');return parseFloat(a)/parseFloat(b)}return Number(s)}
+app.addEventListener('submit',e=>{e.preventDefault();const c=S.cur;if(!c)return;
+  c.val=c.p.f.map((_,i)=>document.getElementById('gin'+i).value);
+  c.res=c.p.f.map((f,i)=>Math.abs(num(c.val[i])-f.v)<=(f.tol||1e-6));
+  if(c.res.every(Boolean)&&!c.counted){c.counted=1;P.g=(P.g||0)+1;save()}
+  rerender(true)});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.tagName==='FORM'||b.tagName==='INPUT')return;
+  const a=b.dataset.act,v=S.view,t=TOP[v]?v:null,s=S.ses;
+  const curId=()=>s?s.items[s.i].id:ids(t)[S.ti[t]||0];
+  const top=()=>{rerender();scrollTo(0,0)};
+  if(a==='tab'){S.tab[t]=b.dataset.t;top();return}
+  if(a==='goto'){S.ti[t]=+b.dataset.i;rerender(true);return}
+  if(a==='showrec'){UI[curId()].rec=true;rerender(true);return}
+  if(a==='opt'){const id=curId(),T=task(id),u=UI[id],k=+b.dataset.k;if(u.ok)return;
+    const good=k===T.a;if(s&&s.r[s.i]===undefined)s.r[s.i]=good&&u.first;
+    if(good){u.ok=true;if(u.first)P.t[id]=1}else{if(!u.wrong.includes(k))u.wrong.push(k);if(u.first)P.t[id]=0}
+    u.first=false;save();rerender(true);return}
+  if(a==='hint'||a==='sol'){const id=curId(),u=UI[id];u.h=a==='sol'?task(id).s.length:u.h+1;
+    if(u.first&&a==='sol'){u.first=false;P.t[id]=0;if(s&&s.r[s.i]===undefined)s.r[s.i]=false;save()}
+    rerender(true);return}
+  if((a==='next'||a==='prev')&&s||a==='snext'){if(s.r[s.i]===undefined&&s.items[s.i].k!=='card')s.r[s.i]=false;const it=s.items[s.i];if(it.k==='task')delete UI[it.id];s.i++;top();return}
+  if(a==='next'||a==='prev'){
+    const n=ids(t).length,i=S.ti[t]||0;const ni=a==='next'?Math.min(n-1,i+1):Math.max(0,i-1);
+    if(a==='next'&&i===n-1){S.tab[t]='tren'}
+    const id=ids(t)[i];if(UI[id]&&UI[id].ok)delete UI[id];
+    S.ti[t]=ni;top();return}
+  if(a==='rpick'){if(s.pick[s.i])return;s.pick[s.i]=b.dataset.r;s.r[s.i]=b.dataset.r===task(curId()).r;rerender(true);return}
+  if(a==='begin'){begin(b.dataset.k);top();return}
+  if(a==='again'){begin(s.k,s.arg);top();return}
+  if(a==='ropen'){S.rec=b.dataset.r;top();return}
+  if(a==='ropen2'){S.ses=null;S.view='przepisy';S.rec=b.dataset.r;location.hash='przepisy';top();return}
+  if(a==='rclose'){S.rec=null;top();return}
+  if(a==='rprac'){begin('przepis',b.dataset.r);top();return}
+  if(a==='gen'){S.g[t]=+b.dataset.i;S.cur=null;rerender(true);return}
+  if(a==='gnew'){S.cur=null;rerender(true);return}
+  if(a==='ghint'){S.cur.h++;rerender(true);return}
+  if(a==='gsol'){S.cur.h=S.cur.p.s.length;rerender(true);return}
+  if(a==='ofilt'){S.of=b.dataset.f;S.flip=false;rerender(true);return}
+  if(a==='flip'){S.flip=true;rerender(true);return}
+  if(a==='ogo'){S.oi=+b.dataset.i;S.of='all';S.flip=false;top();return}
+  if(a==='know'||a==='onext'){if(a==='know'){P.o[S.oi]=+b.dataset.v;save()}
+    const f=S.of,list=ORAL.map((o,i)=>i).filter(i=>f==='all'||(f==='rep'?P.o[i]!==1:ORAL[i].t===f));
+    const nl=f==='rep'?ORAL.map((o,i)=>i).filter(i=>P.o[i]!==1):list;
+    S.oi=nl.length?(nl.find(i=>i>S.oi)??nl[0]):S.oi;S.flip=false;rerender(true);return}
+  if(a==='jump'){e.preventDefault();const id=b.dataset.id,tt=tOf(id);location.hash=tt;S.tab[tt]='zad';S.ti[tt]=+id.slice(tt.length);delete UI[id];top();return}
+});
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>({tab:S.tab,ti:S.ti,g:S.g,oi:S.oi,of:S.of}));}
+const boot=d=>{if(d){Object.assign(S,{tab:d.tab||{},ti:d.ti||{},g:d.g||{},oi:d.oi||0,of:d.of||'all'})}route()};
+if(h&&h.ready)h.ready(boot);else boot(h&&h.data);
+}
+</script>
+</body>
+</html>
